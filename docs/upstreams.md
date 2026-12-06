@@ -6,7 +6,7 @@ The authenticated GitHub account is `aalsabi`. Existing accessible projects were
 
 Upstream provides real Linux x86_64 Flatpak bundles for the four office/document components below. Each source tree declares `MIT OR Apache-2.0`; both license texts are retained under `licenses/<component>/`. Those licenses permit redistribution subject to their notice terms. This checks the upstream declarations, not every bundled dependency/font nor trademark clearance. Before a production redistribution, retain/audit packaged third-party notices and verify document interoperability, stability, Wayland rendering and accessibility. No claim is made that these applications cover every Microsoft Office feature. No replacement office suite is silently selected.
 
-All four pinned bundles were actually downloaded and matched the GitHub release asset SHA256 values. Their embedded identities target `ai.storyteller.<component>` and the Freedesktop platform. GUI runtime and real file open/save tests remain separate.
+All four pinned bundles were actually downloaded and matched the GitHub release asset SHA256 values. Their embedded identities target `ai.storyteller.<component>` and the Freedesktop platform. The bundles were also imported into an isolated OSTree repository: all four contain their correct app IDs, Freedesktop 25.08 runtime metadata, and nonempty ELF executables. Nothing was installed or executed on the host. GUI runtime and real file open/save tests remain separate.
 
 | Component | Role | Release | Source commit | Bundle SHA256 |
 | --- | --- | --- | --- | --- |

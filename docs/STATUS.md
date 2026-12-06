@@ -2,15 +2,15 @@
 
 ## Package checks
 
-Five actual `.deb` packages built locally. Payload extraction, Orbit/Dock schema compilation, bad ARTCRAFT checksum rejection and ISO local-host refusal pass. The five-test suite also verifies removal of inherited appearance hooks requiring uninstalled tools. `pearos-desktop` is explicitly a dependency metapackage. No dummy office/app-store/installer packages are presented as working apps.
+Five actual `.deb` packages built locally. Payload extraction, Orbit/Dock schema compilation, bad ARTCRAFT checksum rejection and ISO local-host refusal pass. The six-test suite also verifies removal of inherited appearance hooks requiring uninstalled tools. `pearos-desktop` is explicitly a dependency metapackage. No dummy office/app-store/installer packages are presented as working apps.
 
 ## Signed APT checks
 
-An ephemeral test key signed a real local repository. GPG verified it; isolated APT updated and downloaded `pearos-branding`; after modifying `InRelease`, APT rejected its signature. The test does not add sources or install packages on the host. Production Pages publication needs the persistent signing key and Pages configuration described in PUBLISHING.md.
+An ephemeral test key signed a real local repository. GPG verified it; isolated APT updated and downloaded `pearos-branding`; after modifying `InRelease`, APT rejected its signature. The test does not add sources or install packages on the host. The dedicated persistent key is configured in GitHub Actions and Pages publication succeeded. An independent HTTPS download matched the committed trust anchor; GPG verified the remote InRelease and isolated APT updated and downloaded pearos-branding successfully.
 
 ## ARTCRAFT checks
 
-WordCraft 0.20.1, GridCraft 0.20.0, DeckCraft 0.20.0 and PdfCraft 0.23.2 upstream source license files were inspected and retained. Four actual x86_64 Linux Flatpak bundles downloaded successfully and matched pinned release SHA256 hashes. They have not been installed or launched on the current host. Full runtime and document interoperability checks remain pending.
+WordCraft 0.20.1, GridCraft 0.20.0, DeckCraft 0.20.0 and PdfCraft 0.23.2 upstream source license files were inspected and retained. Four actual x86_64 Linux Flatpak bundles downloaded successfully and matched pinned release SHA256 hashes. All four bundles imported into a separate OSTree inspection repository and contain correct IDs, Freedesktop 25.08 metadata and actual ELF application binaries. They have not been installed or launched on the current host. Full runtime and document interoperability checks remain pending.
 
 ## ISO checks
 
@@ -22,4 +22,6 @@ Pending: first GNOME Wayland login; all three extensions loaded; dock/panel visu
 
 ## Remote checks
 
-Published foundation commit: `6391bb2f4cf26e3152a4ccbf70182bee0a206a40`. [Native package and APT CI run](https://github.com/aalsabi/pearos/actions/runs/47634797992) succeeded, including artifact upload and ISO configuration preparation. [ISO build run](https://github.com/aalsabi/pearos/actions/runs/47634798040) is in progress; package build and four ARTCRAFT downloads passed. Production APT deployment and VM boot/install validation are still pending.
+Published foundation commit: `6391bb2f4cf26e3152a4ccbf70182bee0a206a40`. [Native package and APT CI run](https://github.com/aalsabi/pearos/actions/runs/47634797992) succeeded, including artifact upload and ISO configuration preparation. [ISO build run](https://github.com/aalsabi/pearos/actions/runs/47634798040) is in progress; package build and four ARTCRAFT downloads passed. [Signed APT publication](https://github.com/aalsabi/pearos/actions/runs/47635031776) succeeded at https://aalsabi.github.io/pearos/ and remote APT consumption was verified. VM boot/install validation remains pending.
+
+Version 0.1.1 normalizes package payload permissions across builder umasks; a regression test compares byte-for-byte .deb hashes from two independent builds.

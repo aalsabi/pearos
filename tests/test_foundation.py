@@ -42,6 +42,17 @@ class FoundationTests(unittest.TestCase):
                     desc = run('dpkg-deb', '-f', str(deb), 'Description').stdout
                     self.assertIn('metapackage', desc)
 
+    # Catches artifacts inheriting builder-specific writable permissions.
+    def test_package_bytes_do_not_depend_on_builder_umask(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp=Path(tmp)
+            for folder,mask in [('a',0o002),('b',0o022)]:
+                p=run('python3',str(ROOT/'scripts/build.py'),'--out',str(tmp/folder),preexec_fn=lambda mask=mask: os.umask(mask))
+                self.assertEqual(p.returncode,0,p.stderr)
+            left={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (tmp/'a').glob('*.deb')}
+            right={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (tmp/'b').glob('*.deb')}
+            self.assertEqual(left,right)
+
     # Catches mutable or corrupt upstream inputs being silently accepted.
     def test_artcraft_download_rejects_bad_digest(self):
         with tempfile.TemporaryDirectory() as tmp:

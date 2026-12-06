@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.0'
+VERSION = '0.1.1'
 EPOCH = 1796515200
 
 def call(*args, **kwargs):
@@ -42,7 +42,10 @@ Description: {description}
         put(stage, 'DEBIAN/conffiles', '/etc/dconf/profile/user\n/etc/dconf/db/local.d/90-pearos\n')
     # dpkg-deb does not normalize all filesystem mtimes by itself.
     for path in sorted(stage.rglob('*'), reverse=True):
+        if not path.is_symlink():
+            path.chmod(0o755 if path.is_dir() or path.stat().st_mode & 0o111 else 0o644)
         os.utime(path, (EPOCH, EPOCH), follow_symlinks=False)
+    stage.chmod(0o755)
     os.utime(stage, (EPOCH, EPOCH))
     call('dpkg-deb', '--root-owner-group', '-Zxz', '--build', str(stage), str(out/f'{name}_{VERSION}_all.deb'), env={**os.environ, 'SOURCE_DATE_EPOCH':str(EPOCH)})
 

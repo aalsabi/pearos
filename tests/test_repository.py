@@ -23,12 +23,13 @@ class RepositoryTests(unittest.TestCase):
             p=call('gpgv','--keyring',str(tmp/'repo/pearos-archive-keyring.gpg'),str(tmp/'repo/dists/pearos/InRelease'))
             self.assertEqual(p.returncode,0,p.stderr)
             apt=tmp/'apt'; (apt/'lists/partial').mkdir(parents=True); (apt/'archives/partial').mkdir(parents=True)
+            empty=apt/'empty'; empty.mkdir()
             config=apt/'apt.conf'
-            config.write_text('Dir::Etc::main "-"; Dir::Etc::parts "-"; APT::Update::Error-Mode "any";\n')
+            config.write_text(f'Dir::Etc::main "/dev/null"; Dir::Etc::parts "{empty}"; APT::Update::Error-Mode "any";\n')
             aptenv={**os.environ,'APT_CONFIG':str(config)}
             source=apt/'sources.list'
             source.write_text(f'deb [signed-by={tmp}/repo/pearos-archive-keyring.gpg] file:{tmp}/repo pearos main\n')
-            opts=['-o','Dir::Etc::sourcelist='+str(source),'-o','Dir::Etc::sourceparts=-','-o','Dir::Etc::main=-','-o','Dir::Etc::parts=-','-o','Dir::State::lists='+str(apt/'lists'),'-o','Dir::Cache::archives='+str(apt/'archives'),'-o','Dir::State::status=/dev/null','-o','Debug::NoLocking=1','-o','APT::Get::List-Cleanup=0','-o','APT::Sandbox::User='+__import__('getpass').getuser()]
+            opts=['-o','Dir::Etc::sourcelist='+str(source),'-o','Dir::Etc::sourceparts='+str(empty),'-o','Dir::Etc::main=-','-o','Dir::Etc::parts=-','-o','Dir::State::lists='+str(apt/'lists'),'-o','Dir::Cache::archives='+str(apt/'archives'),'-o','Dir::State::status=/dev/null','-o','Debug::NoLocking=1','-o','APT::Get::List-Cleanup=0','-o','APT::Sandbox::User='+__import__('getpass').getuser()]
             p=call('apt-get',*opts,'update',env=aptenv)
             self.assertEqual(p.returncode,0,p.stdout+p.stderr)
             p=call('apt-get',*opts,'download','pearos-branding',cwd=apt,env=aptenv)

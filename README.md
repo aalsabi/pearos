@@ -39,6 +39,6 @@ The privileged image build refuses local execution. The [Experimental GNOME ISO]
 
 ## APT publication
 
-[Publish signed APT repository](.github/workflows/apt-pages.yml) requires a persistent signing key and GitHub Pages setup. See [publication instructions](docs/PUBLISHING.md). Ephemeral CI test keys are **not** production trust roots. No working Pages APT URL is claimed until deployment and a fresh remote APT verification succeed.
+[Publish signed APT repository](.github/workflows/apt-pages.yml) is configured with a dedicated persistent signing key and GitHub Pages. See [publication instructions](docs/PUBLISHING.md). Ephemeral CI test keys are **not** production trust roots. The signed overlay at https://aalsabi.github.io/pearos/ has passed independent GPG and isolated APT update/download verification.
 
 PikaOS technical identifiers and upstream attribution are preserved. Broader installer/About branding remains an integration task. See [upstream evidence](docs/upstreams.md) and [design](docs/design.md).
