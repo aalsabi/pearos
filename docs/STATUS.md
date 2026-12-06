@@ -22,4 +22,4 @@ Pending: first GNOME Wayland login; all three extensions loaded; dock/panel visu
 
 ## Remote checks
 
-Remote commit, GitHub Actions run links and observed outcomes will be appended after publication. Do not infer a green build from workflow files existing.
+Published foundation commit: `6391bb2f4cf26e3152a4ccbf70182bee0a206a40`. [Native package and APT CI run](https://github.com/aalsabi/pearos/actions/runs/47634797992) succeeded, including artifact upload and ISO configuration preparation. [ISO build run](https://github.com/aalsabi/pearos/actions/runs/47634798040) is in progress; package build and four ARTCRAFT downloads passed. Production APT deployment and VM boot/install validation are still pending.
