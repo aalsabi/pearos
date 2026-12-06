@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-only
+# QEMU TCG + llvmpipe AVX2 gather crashes were reproduced with three VM
+# hardware profiles. SSE4.1 passed the same 600-second desktop acceptance.
+# Native GPUs still use their normal driver; KVM and physical hosts are untouched.
+# Preserve explicit administrator/user renderer choices, including an empty value.
+if [ "${GALLIUM_OVERRIDE_CPU_CAPS+x}" = x ]; then
+    exit 0
+fi
+case "$(systemd-detect-virt --vm 2>/dev/null)" in
+    qemu) printf '%s\n' 'GALLIUM_OVERRIDE_CPU_CAPS=sse4.1' ;;
+esac
+exit 0

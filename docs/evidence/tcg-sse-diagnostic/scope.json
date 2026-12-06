@@ -1,0 +1,9 @@
+{
+  "diagnostic_only": true,
+  "fresh_iso_acceptance": false,
+  "iso_version": "0.1.3",
+  "input_iso_sha256": "bdf101746ac1af054a63881df4bfa64b3d39ed9f955284de0768b87d9c6edf73",
+  "change": "scratch EFI adds systemd.setenv=GALLIUM_OVERRIDE_CPU_CAPS=sse4.1; observed in actual Shell environment",
+  "run": 47655993488,
+  "package_0_1_4_pending_fresh_iso": true
+}

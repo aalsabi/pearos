@@ -11,6 +11,25 @@ def run(*args, **kw):
     return subprocess.run(args, text=True, capture_output=True, **kw)
 
 class FoundationTests(unittest.TestCase):
+    def test_software_renderer_fallback_is_scoped_and_respects_user_choice(self):
+        generator=ROOT/'packages/pearos-settings/usr/lib/systemd/user-environment-generators/70-pearos-software-renderer'
+        self.assertTrue(generator.is_file(),'Missing actual software-renderer compatibility integration')
+        self.assertTrue(os.access(generator,os.X_OK))
+        with tempfile.TemporaryDirectory() as tmp:
+            detect=Path(tmp)/'systemd-detect-virt'
+            detect.write_text('#!/bin/sh\nprintf "%s\\n" "$TEST_VIRT"\n')
+            detect.chmod(0o755)
+            env={k:v for k,v in os.environ.items() if k!='GALLIUM_OVERRIDE_CPU_CAPS'}
+            env['PATH']=tmp+':'+env['PATH']
+            for virt in ['qemu','kvm','none','vmware','oracle']:
+                p=run(str(generator),env={**env,'TEST_VIRT':virt})
+                self.assertEqual(p.returncode,0,p.stderr)
+                self.assertEqual(p.stdout,'GALLIUM_OVERRIDE_CPU_CAPS=sse4.1\n' if virt=='qemu' else '')
+            for value in ['avx','']:
+                p=run(str(generator),env={**env,'TEST_VIRT':'qemu','GALLIUM_OVERRIDE_CPU_CAPS':value})
+                self.assertEqual(p.returncode,0,p.stderr)
+                self.assertEqual(p.stdout,'','Explicit user override must win')
+
     # Catches a build that emits metadata without the promised desktop payload.
     def test_packages_have_real_extractable_payloads(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -33,6 +52,7 @@ class FoundationTests(unittest.TestCase):
                 elif name == 'pearos-settings':
                     self.assertTrue((dest/'usr/share/glib-2.0/schemas/99_pearos.gschema.override').is_file())
                     self.assertTrue((dest/'etc/dconf/db/local.d/90-pearos').is_file())
+                    self.assertTrue(os.access(dest/'usr/lib/systemd/user-environment-generators/70-pearos-software-renderer',os.X_OK))
                 elif name == 'pearos-orbit':
                     self.assertTrue((dest/'usr/bin/global-menu').is_file())
                     ext = dest/'usr/share/gnome-shell/extensions/global-menu@unmade.space'

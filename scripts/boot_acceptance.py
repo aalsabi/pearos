@@ -97,6 +97,8 @@ while True:
    t=cmd(env+['gnome-extensions','info',e])
    if 'State: ACTIVE' in t:ext.append(e)
  d=dict(active=p.get('Active')=='yes',type=p.get('Type',''),foreground=pathlib.Path('/sys/class/tty/tty0/active').read_text().strip()=='tty'+p.get('VTNr',''),gdm=cmd(['systemctl','is-active','gdm.service'])=='active',shell_pid=cmd(['pgrep','-u',str(u),'-x','gnome-shell']),extensions=ext,crash=any(x in cmd(['dmesg']).lower() for x in ['segfault','general protection fault','kernel panic','invalid opcode']),uptime=float(pathlib.Path('/proc/uptime').read_text().split()[0]))
+ try:d['renderer_fallback']='GALLIUM_OVERRIDE_CPU_CAPS=sse4.1' in pathlib.Path('/proc/'+d['shell_pid']+'/environ').read_bytes().decode().split(chr(0))
+ except Exception:d['renderer_fallback']=False
  print('PEAROS_PROBE '+json.dumps(d),file=out)
  if d['crash'] and not reported:
   print('PEAROS_DMESG '+json.dumps(cmd(['dmesg'])),file=out)

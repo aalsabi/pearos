@@ -4,6 +4,8 @@ Experimental **PikaOS-based GNOME / Wayland** desktop foundation. GDM is the dis
 
 **This remains an experimental desktop foundation.** Version 0.1.3 passed a fresh ISO UEFI/KVM test for 600 seconds with actual animated Plymouth, a stable foreground GNOME/Wayland desktop and all three extensions ACTIVE. A separate normal unmodified ISO boot reached the desktop too. Fresh ISO upload is gated on boot acceptance; installer and hardware acceptance remain separate in [STATUS.md](docs/STATUS.md).
 
+Version **0.1.4 is a compatibility candidate**: its executable environment generator enables the tested SSE4.1 software-renderer fallback only under QEMU without KVM. The same600s diagnostic passed where three hardware controls and a128-bit vector-width control crashed. Fresh0.1.4 ISO acceptance requires both accelerated and TCG VM gates; no0.1.4 image or signed archive is published yet.
+
 ## Native packages
 
 | Package | Real contents |
