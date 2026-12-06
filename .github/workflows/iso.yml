@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: pearos-iso
+  group: pearos-iso-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   build:
