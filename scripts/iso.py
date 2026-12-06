@@ -23,7 +23,8 @@ def prepare(out,upstream=None):
         run('git','clone',lock['repository'],str(out))
         run('git','checkout','--detach',lock['commit'],cwd=out)
     info=out/'info.sh'
-    info.write_text(info.read_text().replace('#DISTNAME#','PearOS').replace('#ARCH#','amd64-v3').replace('#IS_ISO_NVIDIA#','false'))
+    version=(ROOT/'VERSION').read_text().strip()
+    info.write_text(info.read_text().replace('#DISTNAME#','PearOS').replace('#ARCH#','amd64-v3').replace('#IS_ISO_NVIDIA#','false').replace('export ISO_RELEASE="4.0"',f'export ISO_RELEASE="{version}"'))
     (out/'live-lists/1-desktop.list').write_text('gnome-shell\ngnome-session\ngdm3\nnautilus\ngnome-control-center\ngnome-software\ngnome-software-plugin-flatpak\nflatpak\nxdg-desktop-portal-gnome\n')
     # Own final provisioning; no PikaOS desktop metapackage with competing defaults.
     hook=out/'hooks/90-pearos.chroot'

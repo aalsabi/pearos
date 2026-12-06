@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '0.1.2'
+VERSION = (ROOT/'VERSION').read_text().strip()
 EPOCH = 1796515200
 
 def call(*args, **kwargs):

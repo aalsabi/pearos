@@ -1,0 +1,13 @@
+{
+  "url": "https://aalsabi.github.io/pearos/",
+  "version": "0.1.2",
+  "packages": {
+    "pearos-archive-keyring_0.1.2_all.deb": "9aefa783cc2029932bf8936229d8b4d1a54fd94f611ae4d20c5af08b067e50b4",
+    "pearos-branding_0.1.2_all.deb": "e10e4b31ecf05809ffdd056900fa5d0d408dce21eda874fd100f442dd86cc10f",
+    "pearos-desktop_0.1.2_all.deb": "61fd767d82bc05ea1902c73a82890d5f59f4f7f4f82d909bc60b070485ebd58f",
+    "pearos-dock_0.1.2_all.deb": "3c20515dc6695dfa074ea725cb65d02ef784d24340fe0e502cbc055594d56829",
+    "pearos-orbit_0.1.2_all.deb": "b46688f6b6c1bdebd574c89fed4175177be207473d86901e6bcf2d2bd74feafd",
+    "pearos-settings_0.1.2_all.deb": "edfd72c55138a414816381aa14593f8a64e462fb42e88d2e21031b4cfd9623a5"
+  },
+  "fingerprint": "9CCC95AACD227D80BF28955EF5FB8B5F90B656B7"
+}

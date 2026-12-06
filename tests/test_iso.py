@@ -26,6 +26,7 @@ class IsoPreparationTests(unittest.TestCase):
             subprocess.run(['git','-C',str(upstream),'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','fixture'],check=True)
             sha=subprocess.check_output(['git','-C',str(upstream),'rev-parse','HEAD'],text=True).strip()
             project=tmp/'project'; project.mkdir()
+            (project/'VERSION').write_text('0.1.2\n')
             shutil.copytree(ROOT/'iso',project/'iso')
             (project/'upstream.lock.json').write_text(json.dumps({'pika_iso':{'commit':sha}}))
             module.ROOT=project
