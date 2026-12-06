@@ -1,4 +1,4 @@
-name: TCG virtual hardware profiles
+name: TCG Mesa vector diagnostic
 on:
   workflow_dispatch:
     inputs:
@@ -17,15 +17,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: max-virtio
-            cpu: max
-            video: virtio-vga
-          - name: haswell-virtio
+          - name: vector128
             cpu: Haswell-v3
             video: virtio-vga
-          - name: haswell-vga
-            cpu: Haswell-v3
-            video: VGA
     steps:
       - uses: actions/checkout@v4
       - name: Install disposable VM tools
@@ -50,7 +44,12 @@ jobs:
           old="'host' if mode=='kvm' else 'max'";assert s.count(old)==1
           s=s.replace(old,repr(cpu))
           old="'-device','virtio-vga'";assert s.count(old)==1
-          s=s.replace(old,"'-device',"+repr(video));p.write_text(s)
+          s=s.replace(old,"'-device',"+repr(video))
+          old="options=original+";assert s.count(old)==1
+          s=s.replace(old,"options=original+' systemd.setenv=LP_NATIVE_VECTOR_WIDTH=128'+")
+          old=" print('PEAROS_PROBE '";assert s.count(old)==1
+          s=s.replace(old," try:d['vector128']='LP_NATIVE_VECTOR_WIDTH=128' in pathlib.Path('/proc/'+d['shell_pid']+'/environ').read_bytes().decode().split(chr(0))\n except Exception:d['vector128']=False\n"+old)
+          p.write_text(s)
           pathlib.Path('build/profile-parameters.json').write_text(json.dumps(dict(cpu=cpu,video=video,iso_run=os.environ['SOURCE_ISO_RUN'],qemu=subprocess.check_output(['qemu-system-x86_64','--version'],text=True)),indent=2))
           PY
       - name: Observe actual TCG boot with all acceptance checks
