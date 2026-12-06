@@ -1,0 +1,506 @@
+[
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-005.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.18793432812845
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-006.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.18224473228334
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-007.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.18730669880303
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-008.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.18632621408841
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-009.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.18523296695204
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-010.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.1852517765392
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-011.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.18462314481872
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-012.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.18298520315709
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-013.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.18821602899251
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-014.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.17822127024186
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-015.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.17865430932522
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-016.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.1763966678943
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-017.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.17801464834493
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-018.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.1774995244149
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-019.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.17697747069641
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-020.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.17724541827985
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-021.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.17666108417522
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 259,
+    "bar_hash": "00fbc31410f72c230acbea66cad8c6eebb40588a3f7ec8d61e14d81be6167121",
+    "file": "screen-022.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0086875,
+      "variation": 82.17603020538176
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 0,
+    "bar_hash": "476e807b010d92890559eb1f509824a7f75993bf612b0ce5639057b599cec916",
+    "file": "screen-023.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 0.0
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 0,
+    "bar_hash": "476e807b010d92890559eb1f509824a7f75993bf612b0ce5639057b599cec916",
+    "file": "screen-024.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 0.0
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1600x1200",
+    "bar_span": 0,
+    "bar_hash": "476e807b010d92890559eb1f509824a7f75993bf612b0ce5639057b599cec916",
+    "file": "screen-025.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 0.0
+    }
+  },
+  {
+    "logo": true,
+    "geometry": "1600x1200",
+    "bar_span": 6,
+    "bar_hash": "cff6c2cb0da8adaa5113bee688293d1bddf99de2a05094288234e158727cdd3f",
+    "file": "screen-026.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 37.745968900068746
+    }
+  },
+  {
+    "logo": true,
+    "geometry": "1600x1200",
+    "bar_span": 6,
+    "bar_hash": "ba33ba2a9fadd9f5518cd11690e0d9c40a04ba2f48385757a6854338184bd146",
+    "file": "screen-027.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 37.746939410418754
+    }
+  },
+  {
+    "logo": true,
+    "geometry": "1600x1200",
+    "bar_span": 10,
+    "bar_hash": "731ae04ee5cdf1bf398ffaaa214738b0c45d9e02efc6f9979bea8abe4dc38ac7",
+    "file": "screen-028.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 37.763067837677255
+    }
+  },
+  {
+    "logo": true,
+    "geometry": "1600x1200",
+    "bar_span": 14,
+    "bar_hash": "367c3fdc4bb2ec3734e5454e09ddf84adc5cdeb8cc3b8eaa621bc1e6f4021102",
+    "file": "screen-029.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 37.781827249547696
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "edb2a077c807f85cff2d23a9fc393046af12ff36f90131c57cf39e60f7a00780",
+    "file": "screen-030.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 52.45778326151448
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "edb2a077c807f85cff2d23a9fc393046af12ff36f90131c57cf39e60f7a00780",
+    "file": "screen-031.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 52.50555139325158
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "967eedb2dc77a95e6270119ece23d9f47ca97c3b18ffa7d391d34e461b284f4c",
+    "file": "screen-032.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 0.0
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "967eedb2dc77a95e6270119ece23d9f47ca97c3b18ffa7d391d34e461b284f4c",
+    "file": "screen-033.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 0.0
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "967eedb2dc77a95e6270119ece23d9f47ca97c3b18ffa7d391d34e461b284f4c",
+    "file": "screen-034.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 0.0
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "967eedb2dc77a95e6270119ece23d9f47ca97c3b18ffa7d391d34e461b284f4c",
+    "file": "screen-035.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 0.0
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "967eedb2dc77a95e6270119ece23d9f47ca97c3b18ffa7d391d34e461b284f4c",
+    "file": "screen-036.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 0.0
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "967eedb2dc77a95e6270119ece23d9f47ca97c3b18ffa7d391d34e461b284f4c",
+    "file": "screen-037.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 0.0
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "967eedb2dc77a95e6270119ece23d9f47ca97c3b18ffa7d391d34e461b284f4c",
+    "file": "screen-038.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 0.0
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "967eedb2dc77a95e6270119ece23d9f47ca97c3b18ffa7d391d34e461b284f4c",
+    "file": "screen-039.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 0.0
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "32f5f96392196e16edd5486f1f50fc7ebf8fb7e8080f64249b9746d368ecde9b",
+    "file": "screen-040.png",
+    "metrics": {
+      "desktop_like": false,
+      "blue_fraction": 0.0,
+      "variation": 13.5382002539812
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "95d0dd963e37ebc4e6cc6e410da15a0ffb73674522ef1ad241edc9547ee3614a",
+    "file": "screen-041.png",
+    "metrics": {
+      "desktop_like": true,
+      "blue_fraction": 0.5515,
+      "variation": 129.68180950758415
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "95d0dd963e37ebc4e6cc6e410da15a0ffb73674522ef1ad241edc9547ee3614a",
+    "file": "screen-042.png",
+    "metrics": {
+      "desktop_like": true,
+      "blue_fraction": 0.55425,
+      "variation": 129.6231171231494
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "95d0dd963e37ebc4e6cc6e410da15a0ffb73674522ef1ad241edc9547ee3614a",
+    "file": "screen-043.png",
+    "metrics": {
+      "desktop_like": true,
+      "blue_fraction": 0.55425,
+      "variation": 129.6231171231494
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "95d0dd963e37ebc4e6cc6e410da15a0ffb73674522ef1ad241edc9547ee3614a",
+    "file": "screen-044.png",
+    "metrics": {
+      "desktop_like": true,
+      "blue_fraction": 0.555875,
+      "variation": 129.73414997273238
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "95d0dd963e37ebc4e6cc6e410da15a0ffb73674522ef1ad241edc9547ee3614a",
+    "file": "screen-045.png",
+    "metrics": {
+      "desktop_like": true,
+      "blue_fraction": 0.555875,
+      "variation": 129.73414997273238
+    }
+  },
+  {
+    "logo": false,
+    "geometry": "1280x800",
+    "bar_span": 0,
+    "bar_hash": "3533671b9a2eca6c1ecdacc4d4e78ba94348a2528f2f698c93a7a990f165ae48",
+    "file": "screen-090.png",
+    "metrics": {
+      "desktop_like": true,
+      "blue_fraction": 0.116,
+      "variation": 74.94880087994987
+    }
+  }
+]
