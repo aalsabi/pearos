@@ -22,9 +22,9 @@ Earlier TCG gates were correctly rejected: [first](https://github.com/aalsabi/pe
 
 Historical 0.1.2 builds were not accepted: normal UEFI captures remained black/inactive, while a direct-kernel diagnostic reached a running session but later recorded a Shell segfault. That evidence did not establish the faulting library or justify blaming optional PAM/IBus/RTKit components. Old image artifacts must not be presented as the corrected release.
 
-## Signed APT — published 0.1.2
+## Signed APT — published 0.1.3
 
-[Signing and Pages deployment](https://github.com/aalsabi/pearos/actions/runs/47636091676) succeeded at https://aalsabi.github.io/pearos/. Independent HTTPS retrieval matched the committed public trust anchor; GPG verified InRelease; isolated APT downloaded all six 0.1.2 packages with exact expected SHA256 values. See [verification](remote-apt-verification.json). The 0.1.3 overlay is not published yet.
+[Signing and Pages deployment](https://github.com/aalsabi/pearos/actions/runs/47656503654) succeeded at https://aalsabi.github.io/pearos/. Independent HTTPS retrieval matched the committed public trust anchor; GPG verified InRelease; isolated APT downloaded all seven 0.1.3 packages with SHA256 values identical to the independent native CI artifact. See [verification](remote-apt-verification.json). No packages were installed on the host.
 
 The dedicated signing secret was stored with explicit user approval; private backup remains outside the public repository and source artifacts. Release metadata expires after 30 days. The scoped PearOS overlay retains upstream PikaOS repositories, keys, identifiers, kernel and live user. No host packages, APT sources or display settings were changed.
 
