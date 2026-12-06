@@ -1,0 +1,87 @@
+{
+  "edition": "NVIDIA 580 for GeForce MX250",
+  "version": "0.1.4",
+  "runtime_source_commit": "a4b4d648867adc39b9401775272baf098a790fa3",
+  "iso_name": "PearOS-NVIDIA-580-GNOME-0.1.4-amd64-v3-26.12.06-4.iso",
+  "iso_sha256": "17c2ac8a135375ffa3a9bcc3c2a9bad4adcfc2f141a1c1cf2d21611968d07cd6",
+  "iso_run": 47694929128,
+  "iso_job": 146225648571,
+  "download_url": "https://github.com/aalsabi/pearos/actions/runs/47694929128/artifacts/16007584559",
+  "artifacts": [
+    {
+      "id": 16007584559,
+      "name": "pearos-iso-build-evidence",
+      "size_in_bytes": 4772853959,
+      "url": "https://api.github.com/repos/aalsabi/pearos/actions/artifacts/16007584559",
+      "archive_download_url": "https://api.github.com/repos/aalsabi/pearos/actions/artifacts/16007584559/zip",
+      "expired": false,
+      "created_at": "2026-12-06T20:28:44Z",
+      "expires_at": "2027-03-06T20:00:53Z",
+      "updated_at": "2026-12-06T20:28:44Z",
+      "digest": "sha256:354da8c8a5914593f4d779f6f7baf0d06102ac1f5626997347e3cf5061194b2a",
+      "workflow_run": {
+        "id": 47694929128,
+        "repository_id": 1485600806,
+        "head_repository_id": 1485600806,
+        "head_branch": "nvidia-mx250",
+        "head_sha": "a4b4d648867adc39b9401775272baf098a790fa3"
+      }
+    },
+    {
+      "id": 16006564761,
+      "name": "pearos-boot-acceptance",
+      "size_in_bytes": 15546462,
+      "url": "https://api.github.com/repos/aalsabi/pearos/actions/artifacts/16006564761",
+      "archive_download_url": "https://api.github.com/repos/aalsabi/pearos/actions/artifacts/16006564761/zip",
+      "expired": false,
+      "created_at": "2026-12-06T20:26:29Z",
+      "expires_at": "2027-03-06T20:00:53Z",
+      "updated_at": "2026-12-06T20:26:29Z",
+      "digest": "sha256:3d3f56e136e7549a78390a13a6f1334cfe042614618c4926f11f1c9092002d9a",
+      "workflow_run": {
+        "id": 47694929128,
+        "repository_id": 1485600806,
+        "head_repository_id": 1485600806,
+        "head_branch": "nvidia-mx250",
+        "head_sha": "a4b4d648867adc39b9401775272baf098a790fa3"
+      }
+    }
+  ],
+  "native_ci_run": 47694869793,
+  "native_ci_tests": 20,
+  "native_packages_match_accepted_standard": true,
+  "normal_boot_run": 47697893107,
+  "normal_artifacts": [
+    {
+      "id": 16008655041,
+      "name": "pearos-uefi-boot-evidence",
+      "size_in_bytes": 3614385,
+      "url": "https://api.github.com/repos/aalsabi/pearos/actions/artifacts/16008655041",
+      "archive_download_url": "https://api.github.com/repos/aalsabi/pearos/actions/artifacts/16008655041/zip",
+      "expired": false,
+      "created_at": "2026-12-06T20:35:28Z",
+      "expires_at": "2027-03-06T20:28:57Z",
+      "updated_at": "2026-12-06T20:35:28Z",
+      "digest": "sha256:56170c4761c2a9a69c8744d2c5f8554e0ba474758b59feb00207b3592bb55ab0",
+      "workflow_run": {
+        "id": 47697893107,
+        "repository_id": 1485600806,
+        "head_repository_id": 1485600806,
+        "head_branch": "main",
+        "head_sha": "0162032b6cfcdc737eb6c2753b8c056f2d963a78"
+      }
+    }
+  ],
+  "kvm_seconds": 600,
+  "tcg_seconds": 600,
+  "normal_observation_seconds": 300,
+  "physical_gpu_tested": false,
+  "remaining": [
+    "Physical MX250 acceleration/hybrid offload, suspend/resume and external displays",
+    "Installer and Secure Boot acceptance",
+    "Broader Tahoe app redesign and PikaOS welcome/About branding"
+  ],
+  "apt_url": "https://aalsabi.github.io/pearos/",
+  "apt_republished": false,
+  "reason": "All seven native packages are byte-identical to already signed and verified0.1.4"
+}

@@ -1,0 +1,14 @@
+{
+  "accepted": true,
+  "input_iso": "PearOS-NVIDIA-580-GNOME-0.1.4-amd64-v3-26.12.06-4.iso",
+  "sha256": "17c2ac8a135375ffa3a9bcc3c2a9bad4adcfc2f141a1c1cf2d21611968d07cd6",
+  "accelerator": "kvm",
+  "activity": "One-pixel relative pointer motion every 60 seconds to prevent inactivity blanking",
+  "fresh_probe": true,
+  "stable_user": true,
+  "desktop_frame": true,
+  "animated_boot": true,
+  "guest_crash": false,
+  "probe_count": 183,
+  "observed_seconds": 600
+}

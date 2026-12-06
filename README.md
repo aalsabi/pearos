@@ -4,7 +4,9 @@ Experimental **PikaOS-based GNOME / Wayland** desktop foundation. GDM is the dis
 
 **Version 0.1.4 passed actual fresh-image UEFI boot on both KVM and QEMU TCG for 600 seconds each**, with animated Plymouth, one stable foreground GNOME/Wayland Shell, all three extensions ACTIVE and a final desktop, without a guest crash. The packaged software-renderer fallback was observed only in TCG. Image upload was conditional on both tests passing.
 
-[Download the tested ISO](https://github.com/aalsabi/pearos/actions/runs/47661062183/artifacts/15992713381) · [build and acceptance](https://github.com/aalsabi/pearos/actions/runs/47661062183) · [detailed status and remaining work](docs/STATUS.md).
+[Download the tested standard ISO](https://github.com/aalsabi/pearos/actions/runs/47661062183/artifacts/15992713381) · [build and acceptance](https://github.com/aalsabi/pearos/actions/runs/47661062183) · [detailed status and remaining work](docs/STATUS.md).
+
+**MX250 NVIDIA edition:** [download the tested NVIDIA 580 ISO](https://github.com/aalsabi/pearos/actions/runs/47694929128/artifacts/16007584559). This separate image contains actual closed 580.196.07 modules and matching 6.18.55 kernel, passed both 600-second boot gates, and retains byte-identical 0.1.4 native packages. Physical MX250 acceleration/offload remains untested. See [NVIDIA scope and evidence](docs/nvidia-mx250.md).
 
 This remains an experimental live-desktop foundation. Installer, hardware and broader application acceptance are separate from the verified boot milestone.
 

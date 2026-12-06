@@ -1,5 +1,9 @@
 # Status — 2026-12-06
 
+## NVIDIA MX250 edition
+
+A separate NVIDIA580 ISO has passed real600-second KVM and TCG GNOME/Wayland boot gates. Actual closed 580.196.07 modules, matching 6.18.55 kernel and all four initrd modules are verified. Physical MX250 acceleration and hybrid offload are not tested. [Download and scope](nvidia-mx250.md). The standard image below remains available separately.
+
 ## Accepted boot release: 0.1.4
 
 [Fresh ISO build and both acceptance gates](https://github.com/aalsabi/pearos/actions/runs/47661062183) succeeded. The actual image is `PearOS-GNOME-0.1.4-amd64-v3-26.12.06-4.iso`.

@@ -1,0 +1,25 @@
+{
+  "iso_sha256": "17c2ac8a135375ffa3a9bcc3c2a9bad4adcfc2f141a1c1cf2d21611968d07cd6",
+  "diagnostic_kernel": false,
+  "animation_seconds": [
+    28,
+    29,
+    30,
+    31
+  ],
+  "animation_bar_spans": [
+    6,
+    7,
+    12,
+    16
+  ],
+  "first_desktop_seconds": 41,
+  "last_desktop_seconds": 300,
+  "manually_inspected": [
+    "screen-030.png",
+    "screen-041.png",
+    "screen-300.png"
+  ],
+  "keyboard_scope": "No keyboard input before120s; Escape at120s and Alt-F4 at180s were planned interactions; no forced session activation",
+  "physical_gpu_tested": false
+}
