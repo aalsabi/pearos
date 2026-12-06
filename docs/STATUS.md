@@ -1,0 +1,25 @@
+# Status — 2026-12-06
+
+## Package checks
+
+Five actual `.deb` packages built locally. Payload extraction, Orbit/Dock schema compilation, bad ARTCRAFT checksum rejection and ISO local-host refusal pass. The five-test suite also verifies removal of inherited appearance hooks requiring uninstalled tools. `pearos-desktop` is explicitly a dependency metapackage. No dummy office/app-store/installer packages are presented as working apps.
+
+## Signed APT checks
+
+An ephemeral test key signed a real local repository. GPG verified it; isolated APT updated and downloaded `pearos-branding`; after modifying `InRelease`, APT rejected its signature. The test does not add sources or install packages on the host. Production Pages publication needs the persistent signing key and Pages configuration described in PUBLISHING.md.
+
+## ARTCRAFT checks
+
+WordCraft 0.20.1, GridCraft 0.20.0, DeckCraft 0.20.0 and PdfCraft 0.23.2 upstream source license files were inspected and retained. Four actual x86_64 Linux Flatpak bundles downloaded successfully and matched pinned release SHA256 hashes. They have not been installed or launched on the current host. Full runtime and document interoperability checks remain pending.
+
+## ISO checks
+
+Locked PikaOS GNOME builder preparation succeeds locally without privileged work. PearOS uses GDM/Wayland; upstream SDDM autologin configuration is replaced. The real ISO workflow will attempt to pull the official PikaOS base, install native packages and pinned ARTCRAFT Flatpaks, run policy checks and produce a UEFI ISO plus manifests. No bootable image or installer success is claimed before that workflow succeeds and VM tests pass. The direct registry manifest probe returned HTTP 403 from this environment.
+
+## Desktop and installer acceptance
+
+Pending: first GNOME Wayland login; all three extensions loaded; dock/panel visuals at normal/HiDPI scale; real and fallback Orbit menus; four ARTCRAFT applications opening/saving representative documents; installer disk selection and installation in a disposable VM; first installed boot; updates retaining PikaOS repos/keys/kernel; disk-unlock prompt; About/GDM/installer branding. Comprehensive application redesign, custom store/welcome, original complete icon set and hardware/Secure Boot validation are not implemented.
+
+## Remote checks
+
+Remote commit, GitHub Actions run links and observed outcomes will be appended after publication. Do not infer a green build from workflow files existing.

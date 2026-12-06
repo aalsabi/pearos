@@ -1,0 +1,49 @@
+#!/bin/bash
+# Runs only inside the disposable image chroot, never on the developer host.
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+test -d /pearos-payload/debs
+test -f /chroot_scripts/info.sh
+apt-get install -y --no-install-recommends /pearos-payload/debs/*.deb
+# Remove competing office frontends and gaming launchers only if installed.
+mapfile -t unwanted < <(dpkg-query -W -f='${db:Status-Status} ${binary:Package}\n' | awk '$1=="installed" && $2 ~ /^(libreoffice|onlyoffice|abiword|gnumeric|calligra|steam|lutris|heroic)(-|:|$)/ {print $2}')
+if ((${#unwanted[@]})); then apt-get purge -y "${unwanted[@]}"; fi
+# Install native integrations above through APT; external applications through Flatpak.
+flatpak remote-add --system --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+for app in wordcraft gridcraft deckcraft pdfcraft; do
+    flatpak install --system --noninteractive -y /pearos-payload/flatpaks/$app.flatpak
+    # Verify identity and origin, not merely that flatpak install returned success.
+    flatpak info --system ai.storyteller.$app
+ done
+# Build dconf and schema caches after all schema providers are present.
+glib-compile-schemas --strict /usr/share/glib-2.0/schemas
+dconf update
+# Enable original boot theme; retain base initramfs and kernel tools.
+plymouth-set-default-theme pearos
+cat > /etc/booster.yaml <<'EOF'
+vconsole: true
+extra_files: busybox
+enable_lvm: true
+modules_force_load: usbhid,hid_generic,loop,usb_storage
+universal: true
+modules: usbhid,hid_generic,loop,usb_storage
+enable_hooks: true
+enable_plymouth: true
+EOF
+update-initramfs -u -k all
+systemctl enable gdm3 NetworkManager
+# Assert final package state after removals; no silent loss of the desktop meta.
+dpkg-query -W -f='${db:Status-Status}\n' pearos-desktop | grep -qx installed
+dpkg-query -W -f='${binary:Package}\t${Version}\t${db:Status-Status}\n' > /var/log/pearos-package-manifest.txt
+flatpak list --system --app --columns=application,version,origin > /var/log/pearos-flatpak-manifest.txt
+python3 - <<'PYTHON'
+from pathlib import Path
+import re
+installed=[x.split('\t')[0].split(':')[0] for x in Path('/var/log/pearos-package-manifest.txt').read_text().splitlines() if x.endswith('\tinstalled')]
+banned=[x for x in installed if re.match(r'^(plasma-|kde-|kdeplasma|kwin-|sddm$|libreoffice|onlyoffice|abiword|gnumeric|calligra)',x)]
+if banned: raise SystemExit('Disallowed desktop/office packages: '+', '.join(banned))
+PYTHON
+# Preserve checked metadata in the image; remove duplicate download payloads.
+mkdir -p /usr/share/pearos
+cp /pearos-payload/upstream.lock.json /usr/share/pearos/
+rm -rf /pearos-payload

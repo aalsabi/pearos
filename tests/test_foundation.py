@@ -1,0 +1,68 @@
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def run(*args, **kw):
+    return subprocess.run(args, text=True, capture_output=True, **kw)
+
+class FoundationTests(unittest.TestCase):
+    # Catches a build that emits metadata without the promised desktop payload.
+    def test_packages_have_real_extractable_payloads(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            p = run('python3', str(ROOT/'scripts/build.py'), '--out', str(out/'debs'))
+            self.assertEqual(p.returncode, 0, p.stderr)
+            files = sorted((out/'debs').glob('*.deb'))
+            self.assertEqual(len(files), 5)
+            for deb in files:
+                name = run('dpkg-deb', '-f', str(deb), 'Package').stdout.strip()
+                dest = out/name
+                p = run('dpkg-deb', '-x', str(deb), str(dest))
+                self.assertEqual(p.returncode, 0, p.stderr)
+                if name == 'pearos-branding':
+                    self.assertTrue((dest/'usr/share/backgrounds/pearos/tahoe-inspired.svg').is_file())
+                    self.assertFalse((dest/'etc/os-release').exists())
+                elif name == 'pearos-settings':
+                    self.assertTrue((dest/'usr/share/glib-2.0/schemas/99_pearos.gschema.override').is_file())
+                    self.assertTrue((dest/'etc/dconf/db/local.d/90-pearos').is_file())
+                elif name == 'pearos-orbit':
+                    self.assertTrue((dest/'usr/bin/global-menu').is_file())
+                    ext = dest/'usr/share/gnome-shell/extensions/global-menu@unmade.space'
+                    self.assertGreater((ext/'extension.js').stat().st_size, 1000)
+                    self.assertTrue((ext/'schemas/gschemas.compiled').is_file())
+                    self.assertTrue((dest/'usr/lib/python3/dist-packages/globalmenu/run.py').is_file())
+                elif name == 'pearos-dock':
+                    self.assertTrue((dest/'usr/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com/stylesheet.css').is_file())
+                else:
+                    desc = run('dpkg-deb', '-f', str(deb), 'Description').stdout
+                    self.assertIn('metapackage', desc)
+
+    # Catches mutable or corrupt upstream inputs being silently accepted.
+    def test_artcraft_download_rejects_bad_digest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            import json
+            tmp = Path(tmp)
+            source = tmp/'source.flatpak'
+            source.write_bytes(b'not-a-valid-pinned-download')
+            lock = tmp/'lock.json'
+            lock.write_text(json.dumps({'artcraft':[{'name':'wordcraft','url':source.as_uri(), 'sha256':'0'*64}]}))
+            p = run('python3', str(ROOT/'scripts/fetch-artcraft.py'), '--lock', str(lock), '--out', str(tmp/'out'))
+            self.assertNotEqual(p.returncode, 0)
+            self.assertIn('SHA256 mismatch', p.stderr)
+            self.assertFalse((tmp/'out/wordcraft.flatpak').exists())
+
+    # Catches accidentally running a privileged image mutation on this machine.
+    def test_iso_build_refuses_local_host(self):
+        env = dict(os.environ)
+        env.pop('GITHUB_ACTIONS', None)
+        p = run('python3', str(ROOT/'scripts/iso.py'), '--build', env=env)
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn('disposable GitHub Actions', p.stderr)
+
+if __name__ == '__main__':
+    unittest.main()

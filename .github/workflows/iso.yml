@@ -1,0 +1,45 @@
+name: Experimental GNOME ISO
+on:
+  push:
+    paths:
+      - '.github/workflows/iso.yml'
+      - 'iso/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pearos-iso
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    container:
+      image: ubuntu:24.04
+      options: --privileged
+    steps:
+      - name: Install tools in disposable privileged container
+        run: |
+          apt-get update
+          apt-get install -y git python3 ca-certificates dpkg-dev apt-utils gnupg libglib2.0-bin gettext sassc debootstrap squashfs-tools xorriso isolinux syslinux-efi grub-pc-bin grub-efi-amd64-bin mtools dosfstools rsync podman iptables flatpak
+      - uses: actions/checkout@v4
+      - name: Native packages
+        run: python3 scripts/build.py
+      - name: Verify locked ARTCRAFT bundles
+        run: python3 scripts/fetch-artcraft.py
+      - name: Build PikaOS-based PearOS image
+        run: python3 scripts/iso.py --build
+      - name: Inspect boot layout
+        run: |
+          for image in build/iso/output/*.iso; do
+            xorriso -indev "$image" -report_el_torito plain
+            xorriso -indev "$image" -find /live/filesystem.squashfs
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pearos-iso-build-evidence
+          path: |
+            build/iso/output/
+            build/iso/base-image-inspect.json
+          if-no-files-found: warn

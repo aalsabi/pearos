@@ -1,0 +1,4 @@
+/* Original PearOS appearance. GNOME Shell does not provide Tahoe's compositor. */
+#panel.pearos-panel { background-color: rgba(22, 34, 52, 0.74); height: 34px; border-bottom: 1px solid rgba(255,255,255,0.16); box-shadow: 0 3px 12px rgba(0,0,0,0.18); }
+.pearos-panel .panel-button { -natural-hpadding: 10px; -minimum-hpadding: 6px; border-radius: 10px; }
+.pearos-panel .panel-button:hover { background-color: rgba(255,255,255,0.12); }

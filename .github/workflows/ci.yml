@@ -1,0 +1,29 @@
+name: Native packages and APT tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools in disposable worker
+        run: sudo apt-get update && sudo apt-get install -y dpkg-dev apt-utils gnupg libglib2.0-bin gettext sassc python3
+      - name: Build real packages and corresponding source
+        run: |
+          python3 scripts/build.py
+          sh scripts/source.sh
+      - name: Run payload, tamper, root-safety and APT integration tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Prepare locked ISO configuration without privileged execution
+        run: python3 scripts/iso.py --out build/prepared-iso
+      - name: Record package checksums
+        run: sha256sum dist/debs/*.deb dist/pearos-source.tar.gz > dist/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pearos-native-foundation
+          path: dist/
+          if-no-files-found: error

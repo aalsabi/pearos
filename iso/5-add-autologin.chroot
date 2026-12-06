@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+mkdir -p /etc/gdm3 /var/lib/AccountsService/users
+cat > /etc/gdm3/daemon.conf <<'EOF'
+[daemon]
+AutomaticLogin=pikaos
+AutomaticLoginEnable=True
+WaylandEnable=True
+EOF
+ln -sf /etc/gdm3/daemon.conf /etc/gdm3/custom.conf
+printf '[User]\nSession=gnome\nSystemAccount=false\n' > /var/lib/AccountsService/users/pikaos
+# pikaos is the upstream live-user identifier expected by its installer.

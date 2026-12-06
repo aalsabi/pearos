@@ -1,0 +1,53 @@
+name: Publish signed APT repository
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pearos-apt-pages
+  cancel-in-progress: false
+jobs:
+  repository:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build tools
+        run: sudo apt-get update && sudo apt-get install -y dpkg-dev apt-utils gnupg libglib2.0-bin gettext sassc python3
+      - name: Build and test before accessing signing material
+        run: |
+          python3 scripts/build.py
+          sh scripts/source.sh
+          python3 -m unittest discover -s tests -v
+      - name: Import persistent signing key
+        env:
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+        run: |
+          set -eu
+          test -n "$APT_SIGNING_KEY" || { echo 'Add the persistent APT_SIGNING_KEY repository secret first'; exit 1; }
+          install -d -m700 "$RUNNER_TEMP/pearos-gnupg"
+          printf '%s' "$APT_SIGNING_KEY" | gpg --homedir "$RUNNER_TEMP/pearos-gnupg" --batch --import
+      - name: Sign repository
+        env:
+          GNUPGHOME: ${{ runner.temp }}/pearos-gnupg
+        run: |
+          test -f keys/FINGERPRINT.txt
+          python3 scripts/repository.py --debs dist/debs --out build/apt --key "$(head -1 keys/FINGERPRINT.txt)"
+          cmp keys/pearos-archive-keyring.gpg build/apt/pearos-archive-keyring.gpg
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/apt
+      - name: Remove signing material from worker
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/pearos-gnupg"
+  deploy:
+    needs: repository
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,0 +1,13 @@
+# Execution ledger — docs/plan.md
+Design and execution authorized by current user request and the retrieved agreement. Native execution; new isolated repository on foundation branch.
+Discovery: aalsabi/nexos has scaffolding and incomplete build recipes; private OryxOS has prior installer/assets, no private content copied. No repository creation capability in connector; browser sign-in absent. User asked asynchronously to create aalsabi/pearos while implementation continues.
+
+Task 1: complete — upstream commits pinned; four Linux bundles downloaded and SHA256 verified; source licenses retained. Source snapshots archived rather than hundreds of individual vendor files; corresponding source remains complete and hash checked.
+Task 2: complete — five packages build with actual payloads; isolated signed APT download and signature-tamper rejection pass. Ruling: APT's default update may return success while retaining an old index on signature failure; test explicitly uses Error-Mode=any and an early isolated APT_CONFIG to avoid host hooks.
+Task 3: complete for foundation scope — original wallpaper/logo/panel, Dock and Orbit payloads, editable GNOME defaults. Complete Tahoe application redesign and runtime visual acceptance remain open.
+Task 4: implemented — native CI, privileged ISO workflow and separately gated signed Pages publication. Production signing key not generated or exposed; user-owned key setup documented.
+Task 5: prepared — pinned upstream builder overlay generated without running root/host mutations. Upstream autologin hook writes SDDM settings even on GNOME; replaced entirely with GDM-only configuration. Qt dependencies are allowed where required by the underlying base; KDE desktop/SDDM and office competitors are rejected in the image manifest.
+Remote: user supplied https://github.com/aalsabi/pearos and confirmed repository creation. Connector reports push/admin access; initial main only contains GPL-3 LICENSE, commit 71196f12d4719f49069b31d2b2df2010d26d3537. Publication authorized by request.
+
+Final review: reviewer identified a retained Papirus layout hook invoking a removed PikaOS desktop-layout tool. Added a regression test demonstrating the leftover hook, removed it in preparation, and reran the full suite: five tests pass. No further important findings were reported.
+Publication access: first writes returned GitHub 403 because the connector installation only selected nexos. User explicitly approved adding pearos alone; browser confirmed selected repositories are now nexos and pearos. No other permission update was accepted. Branch foundation creation succeeded after this change.

@@ -1,0 +1,14 @@
+Window.SetBackgroundTopColor(0.03, 0.06, 0.12);
+Window.SetBackgroundBottomColor(0.07, 0.17, 0.28);
+label = Image.Text("PearOS", 0.88, 0.96, 1.0, 1);
+sprite = Sprite(label);
+sprite.SetX(Window.GetWidth() / 2 - label.GetWidth() / 2);
+sprite.SetY(Window.GetHeight() / 2 - label.GetHeight() / 2);
+fun display_password(prompt, bullets) {
+    text = prompt + " ";
+    for (i = 0; i < bullets; i++) text += "*";
+    image = Image.Text(text, 0.88, 0.96, 1.0, 1);
+    sprite.SetImage(image);
+    sprite.SetX(Window.GetWidth() / 2 - image.GetWidth() / 2);
+}
+Plymouth.SetDisplayPasswordFunction(display_password);

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=PearOS
+Description=PearOS simple text boot theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/pearos
+ScriptFile=/usr/share/plymouth/themes/pearos/pearos.script
