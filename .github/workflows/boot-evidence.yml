@@ -1,4 +1,4 @@
-name: TCG Mesa vector diagnostic
+name: TCG Mesa capability diagnostic
 on:
   workflow_dispatch:
     inputs:
@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: vector128
+          - name: sse41
             cpu: Haswell-v3
             video: virtio-vga
     steps:
@@ -46,9 +46,9 @@ jobs:
           old="'-device','virtio-vga'";assert s.count(old)==1
           s=s.replace(old,"'-device',"+repr(video))
           old="options=original+";assert s.count(old)==1
-          s=s.replace(old,"options=original+' systemd.setenv=LP_NATIVE_VECTOR_WIDTH=128'+")
+          s=s.replace(old,"options=original+' systemd.setenv=GALLIUM_OVERRIDE_CPU_CAPS=sse4.1'+")
           old=" print('PEAROS_PROBE '";assert s.count(old)==1
-          s=s.replace(old," try:d['vector128']='LP_NATIVE_VECTOR_WIDTH=128' in pathlib.Path('/proc/'+d['shell_pid']+'/environ').read_bytes().decode().split(chr(0))\n except Exception:d['vector128']=False\n"+old)
+          s=s.replace(old," try:d['sse41']='GALLIUM_OVERRIDE_CPU_CAPS=sse4.1' in pathlib.Path('/proc/'+d['shell_pid']+'/environ').read_bytes().decode().split(chr(0))\n except Exception:d['sse41']=False\n"+old)
           p.write_text(s)
           pathlib.Path('build/profile-parameters.json').write_text(json.dumps(dict(cpu=cpu,video=video,iso_run=os.environ['SOURCE_ISO_RUN'],qemu=subprocess.check_output(['qemu-system-x86_64','--version'],text=True)),indent=2))
           PY
