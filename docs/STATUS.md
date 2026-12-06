@@ -2,7 +2,7 @@
 
 ## Package checks
 
-Five actual `.deb` packages built locally. Payload extraction, Orbit/Dock schema compilation, bad ARTCRAFT checksum rejection and ISO local-host refusal pass. The six-test suite also verifies removal of inherited appearance hooks requiring uninstalled tools. `pearos-desktop` is explicitly a dependency metapackage. No dummy office/app-store/installer packages are presented as working apps.
+Six actual `.deb` packages built locally. Payload extraction, Orbit/Dock schema compilation, bad ARTCRAFT checksum rejection and ISO local-host refusal pass. The six-test suite also verifies removal of inherited appearance hooks requiring uninstalled tools. `pearos-desktop` is explicitly a dependency metapackage. No dummy office/app-store/installer packages are presented as working apps.
 
 ## Signed APT checks
 
@@ -25,3 +25,5 @@ Pending: first GNOME Wayland login; all three extensions loaded; dock/panel visu
 Published foundation commit: `6391bb2f4cf26e3152a4ccbf70182bee0a206a40`. [Native package and APT CI run](https://github.com/aalsabi/pearos/actions/runs/47634797992) succeeded, including artifact upload and ISO configuration preparation. [ISO build run](https://github.com/aalsabi/pearos/actions/runs/47634798040) is in progress; package build and four ARTCRAFT downloads passed. [Signed APT publication](https://github.com/aalsabi/pearos/actions/runs/47635031776) succeeded at https://aalsabi.github.io/pearos/ and remote APT consumption was verified. VM boot/install validation remains pending.
 
 Version 0.1.1 normalizes package payload permissions across builder umasks; a regression test compares byte-for-byte .deb hashes from two independent builds.
+
+The native desktop now depends on pearos-archive-keyring, which ships the committed public trust anchor and a Signed-By-scoped PearOS APT source. PikaOS sources and keys remain untouched.

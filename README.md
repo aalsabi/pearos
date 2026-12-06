@@ -8,6 +8,7 @@ Experimental **PikaOS-based GNOME / Wayland** desktop foundation. GDM is the dis
 
 | Package | Real contents |
 | --- | --- |
+| `pearos-archive-keyring` | Dedicated public archive key and Signed-By-scoped APT source |
 | `pearos-branding` | Original SVG wallpaper/logo, background catalogue, Plymouth script |
 | `pearos-settings` | GNOME defaults, dconf profile, original Shell panel styling/brand menu |
 | `pearos-orbit` | Pinned Orbit extension, compiled schema and Python companion daemon |
@@ -28,7 +29,7 @@ sh scripts/source.sh
 python3 -m unittest discover -s tests -v
 ```
 
-This produces five packages under `dist/debs/` and complete PearOS/Orbit/Dock source under `dist/pearos-source.tar.gz`. Tests extract packages, check root safety and corrupt-download rejection, then sign an isolated APT repository, download a real package through APT and reject signature tampering. They never install packages on the current host. CI publishes these outputs as the `pearos-native-foundation` Actions artifact.
+This produces six packages under `dist/debs/` and complete PearOS/Orbit/Dock source under `dist/pearos-source.tar.gz`. Tests extract packages, check root safety and corrupt-download rejection, then sign an isolated APT repository, download a real package through APT and reject signature tampering. They never install packages on the current host. CI publishes these outputs as the `pearos-native-foundation` Actions artifact.
 
 ```sh
 python3 scripts/fetch-artcraft.py  # download and SHA256-check; no installation

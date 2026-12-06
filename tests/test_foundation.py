@@ -18,7 +18,7 @@ class FoundationTests(unittest.TestCase):
             p = run('python3', str(ROOT/'scripts/build.py'), '--out', str(out/'debs'))
             self.assertEqual(p.returncode, 0, p.stderr)
             files = sorted((out/'debs').glob('*.deb'))
-            self.assertEqual(len(files), 5)
+            self.assertEqual(len(files), 6)
             for deb in files:
                 name = run('dpkg-deb', '-f', str(deb), 'Package').stdout.strip()
                 dest = out/name
@@ -36,6 +36,10 @@ class FoundationTests(unittest.TestCase):
                     self.assertGreater((ext/'extension.js').stat().st_size, 1000)
                     self.assertTrue((ext/'schemas/gschemas.compiled').is_file())
                     self.assertTrue((dest/'usr/lib/python3/dist-packages/globalmenu/run.py').is_file())
+                elif name == 'pearos-archive-keyring':
+                    key=dest/'usr/share/keyrings/pearos-archive-keyring.gpg'
+                    self.assertEqual(key.read_bytes(),(ROOT/'keys/pearos-archive-keyring.gpg').read_bytes())
+                    self.assertTrue((dest/'etc/apt/sources.list.d/pearos.sources').is_file())
                 elif name == 'pearos-dock':
                     self.assertTrue((dest/'usr/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com/stylesheet.css').is_file())
                 else:

@@ -64,18 +64,25 @@ def build(out):
             with tarfile.open(archive) as source:
                 source.extractall(sources,filter='data')
         for name, deps, desc in [
+            ('pearos-archive-keyring','apt, ca-certificates','PearOS public archive key and signed APT source configuration'),
             ('pearos-branding','plymouth, plymouth-label','Original PearOS wallpaper, logo and Plymouth theme'),
             ('pearos-settings','dconf-cli, libglib2.0-bin, gsettings-desktop-schemas, gnome-shell (>= 48), gnome-shell (<< 52), pearos-branding, pearos-orbit, pearos-dock','PearOS GNOME defaults and Shell appearance'),
             ('pearos-orbit','python3, python3-gi, python3-dbus, gir1.2-gtk-3.0, appmenu-gtk3-module, gnome-shell (>= 48), gnome-shell (<< 52)','Orbit global menu extension and companion daemon'),
             ('pearos-dock','gnome-shell (>= 48), gnome-shell (<< 52), gir1.2-gmenu-3.0','Pinned Dash to Dock extension for PearOS'),
-            ('pearos-desktop','pika-baseos, pika-sources, kernel-pika, gnome-shell (>= 48), gnome-shell (<< 52), gnome-session, gdm3, nautilus, gnome-control-center, gnome-software, gnome-software-plugin-flatpak, flatpak, xdg-desktop-portal-gnome, network-manager, pearos-settings','PearOS native desktop dependency metapackage\n This metapackage selects real native components; ARTCRAFT is provisioned\n separately as pinned upstream Flatpaks by the ISO build.')]:
+            ('pearos-desktop','pearos-archive-keyring, pika-baseos, pika-sources, kernel-pika, gnome-shell (>= 48), gnome-shell (<< 52), gnome-session, gdm3, nautilus, gnome-control-center, gnome-software, gnome-software-plugin-flatpak, flatpak, xdg-desktop-portal-gnome, network-manager, pearos-settings','PearOS native desktop dependency metapackage\n This metapackage selects real native components; ARTCRAFT is provisioned\n separately as pinned upstream Flatpaks by the ISO build.')]:
             stage = tmp/name
             stage.mkdir()
             license_file = None
             payload = ROOT/'packages'/name
             if payload.exists():
                 shutil.copytree(payload, stage, dirs_exist_ok=True)
-            if name == 'pearos-orbit':
+            if name == 'pearos-archive-keyring':
+                dest=stage/'usr/share/keyrings'
+                dest.mkdir(parents=True,exist_ok=True)
+                shutil.copy(ROOT/'keys/pearos-archive-keyring.gpg',dest/'pearos-archive-keyring.gpg')
+                put(stage,'etc/apt/sources.list.d/pearos.sources','Types: deb\nURIs: https://aalsabi.github.io/pearos/\nSuites: pearos\nComponents: main\nArchitectures: amd64\nSigned-By: /usr/share/keyrings/pearos-archive-keyring.gpg\n')
+                put(stage,'DEBIAN/conffiles','/etc/apt/sources.list.d/pearos.sources\n')
+            elif name == 'pearos-orbit':
                 src = sources/'orbit'
                 ext = stage/'usr/share/gnome-shell/extensions/global-menu@unmade.space'
                 shutil.copytree(src/'global-menu@unmade.space', ext)
