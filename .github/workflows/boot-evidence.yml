@@ -1,46 +1,23 @@
-name: UEFI boot evidence
+name: VM host acceleration probe
 on:
-  workflow_run:
-    workflows: ['Experimental GNOME ISO']
-    types: [completed]
   workflow_dispatch:
-    inputs:
-      run_id:
-        description: Successful ISO workflow run ID
-        required: true
-        type: string
-      seconds:
-        description: Boot observation duration
-        required: true
-        type: choice
-        default: '600'
-        options: ['600', '300']
 permissions:
   contents: read
-  actions: read
 jobs:
-  capture:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+  probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - name: Install VM tools in disposable worker
-        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 ovmf python3-pil
-      - uses: actions/download-artifact@v4
-        with:
-          name: pearos-iso-build-evidence
-          run-id: ${{ inputs.run_id || github.event.workflow_run.id }}
-          github-token: ${{ github.token }}
-          path: build/downloaded-iso
-      - name: Observe ISO boot with UEFI in a VM
+      - name: Read KVM API availability without installing or changing anything
         run: |
-          image=$(find build/downloaded-iso -name '*.iso' -print -quit)
-          test -n "$image"
-          python3 scripts/capture-boot.py --iso "$image" --out build/boot-evidence --seconds ${{ inputs.seconds || 300 }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: pearos-uefi-boot-evidence
-          path: build/boot-evidence/
-          if-no-files-found: warn
+          sudo python3 - <<'PY'
+          import os, fcntl, json
+          result={'device_exists':os.path.exists('/dev/kvm'),'usable':False}
+          try:
+              fd=os.open('/dev/kvm',os.O_RDWR)
+              try:
+                  result['api_version']=fcntl.ioctl(fd,0xae00,0)
+                  result['usable']=result['api_version']==12
+              finally:os.close(fd)
+          except OSError as e:result['error']=str(e)
+          print(json.dumps(result))
+          PY
