@@ -1,6 +1,15 @@
 name: Experimental GNOME ISO
 on:
   workflow_dispatch:
+    inputs:
+      variant:
+        description: Graphics edition
+        required: true
+        default: nvidia-mx250
+        type: choice
+        options:
+          - nvidia-mx250
+          - standard
 permissions:
   contents: read
 concurrency:
@@ -28,7 +37,7 @@ jobs:
       - name: Verify locked ARTCRAFT bundles
         run: python3 scripts/fetch-artcraft.py
       - name: Build PikaOS-based PearOS image
-        run: python3 scripts/iso.py --build
+        run: python3 scripts/iso.py --build --variant "${{ inputs.variant }}"
       - name: Inspect boot layout
         run: |
           for image in build/iso/output/*.iso; do

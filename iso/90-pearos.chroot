@@ -30,7 +30,17 @@ modules: usbhid,hid_generic,loop,usb_storage
 enable_hooks: true
 enable_plymouth: true
 EOF
+if [ -f /pearos-payload/graphics-profile.json ]; then
+    sed -i '/^modules_force_load:/s/$/,nvidia,nvidia_modeset,nvidia_uvm,nvidia_drm/; /^modules:/s/$/,nvidia,nvidia_modeset,nvidia_uvm,nvidia_drm/' /etc/booster.yaml
+    printf '%s\n' 'blacklist nouveau' 'options nvidia_drm modeset=1' > /etc/modprobe.d/pearos-nvidia580.conf
+fi
 update-initramfs -u -k all
+if [ -f /pearos-payload/graphics-profile.json ]; then
+    python3 /pearos-payload/verify-nvidia.py --profile /pearos-payload/graphics-profile.json --out /var/log/pearos-nvidia-validation.json
+    mkdir -p /usr/share/pearos
+    cp /pearos-payload/graphics-profile.json /usr/share/pearos/graphics-profile.json
+    python3 -c 'import json; print(json.load(open("/pearos-payload/graphics-profile.json"))["kernel_release"])' > /usr/share/pearos/nvidia-kernel-release
+fi
 systemctl enable gdm3 NetworkManager
 # Assert final package state after removals; no silent loss of the desktop meta.
 dpkg-query -W -f='${db:Status-Status}\n' pearos-desktop | grep -qx installed

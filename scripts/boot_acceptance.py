@@ -83,7 +83,7 @@ def cmd(a):
   if 'busctl' in a:print('PEAROS_QUERY_ERROR '+type(e).__name__,file=out)
   return ''
 s.run(['systemctl','start','graphical.target','--no-block'],check=True)
-env=['runuser','-u','pikaos','--','env','LC_ALL=C','XDG_RUNTIME_DIR=/run/user/'+str(u),'DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/'+str(u)+'/bus']
+env=['runuser','-u','pikaos','--','env','XDG_RUNTIME_DIR=/run/user/'+str(u),'DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/'+str(u)+'/bus']
 reported=False
 while True:
  p={}

@@ -11,7 +11,8 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def run(*a,**kw): subprocess.run(a,check=True,**kw)
 
-def prepare(out,upstream=None):
+def prepare(out,upstream=None,variant="standard"):
+    if variant not in {"standard","nvidia-mx250"}:raise ValueError("Unknown graphics variant")
     out=out.resolve()
     if out.exists(): raise SystemExit('Use a new ISO staging directory')
     lock=json.loads((ROOT/'upstream.lock.json').read_text())['pika_iso']
@@ -22,9 +23,20 @@ def prepare(out,upstream=None):
     else:
         run('git','clone',lock['repository'],str(out))
         run('git','checkout','--detach',lock['commit'],cwd=out)
+    profile=None
+    if variant=='nvidia-mx250':
+        profile=json.loads((ROOT/'iso/nvidia-mx250.json').read_text())
+        shutil.copytree(out/'nvidia-enablement',out,dirs_exist_ok=True)
+        (out/'graphics-profile.json').write_text(json.dumps(profile,indent=2))
+        targets=[name+'='+version for name,version in profile['packages'].items()]
+        (out/'hooks/3-install-nvidia-driver.chroot').write_text('#!/bin/bash\nset -euo pipefail\nexport DEBIAN_FRONTEND=noninteractive\napt-get install -y --no-install-recommends '+ ' '.join(targets)+'\n')
+        (out/'hooks/3-install-nvidia-driver.chroot').chmod(0o755)
+        script=out/'chroot_scripts/0-chroot.sh';text=script.read_text()
+        old='apt-get install kernel-pika  ';assert text.count(old)==1,'Upstream kernel install changed'
+        text=text.replace(old,'apt-get install kernel-pika-legacy='+profile['packages']['kernel-pika-legacy']+'  ');script.write_text(text)
     info=out/'info.sh'
     version=(ROOT/'VERSION').read_text().strip()
-    info.write_text(info.read_text().replace('#DISTNAME#','PearOS').replace('#ARCH#','amd64-v3').replace('#IS_ISO_NVIDIA#','false').replace('export ISO_RELEASE="4.0"',f'export ISO_RELEASE="{version}"'))
+    info.write_text(info.read_text().replace('#DISTNAME#','PearOS-NVIDIA-580' if profile else 'PearOS').replace('#ARCH#','amd64-v3').replace('#IS_ISO_NVIDIA#','true' if profile else 'false').replace('export ISO_RELEASE="4.0"',f'export ISO_RELEASE="{version}"'))
     (out/'live-lists/1-desktop.list').write_text('gnome-shell\ngnome-session\ngdm3\nnautilus\ngnome-control-center\ngnome-software\ngnome-software-plugin-flatpak\nflatpak\nxdg-desktop-portal-gnome\n')
     # Own final provisioning; no PikaOS desktop metapackage with competing defaults.
     hook=out/'hooks/90-pearos.chroot'
@@ -41,8 +53,14 @@ def prepare(out,upstream=None):
     marker='# Generate Squashfs image'
     if text.count(marker)!=1: raise SystemExit('Upstream builder layout changed')
     text=text.replace(marker,'''# The rolling archive may have advanced beyond info.sh's kernel.
+mkdir -p output
+if [ "$ISO_NVIDIA" = true ]; then
+ISO_KERNEL=$(cat "$ROOTFS_PATH/usr/share/pearos/nvidia-kernel-release")
+cp "$ROOTFS_PATH/var/log/pearos-nvidia-validation.json" output/
+else
 ISO_KERNEL=$(find "$ROOTFS_PATH/boot" -maxdepth 1 -name 'vmlinuz-*-pikaos*' -printf '%f\\n' | sort -V | tail -1)
 ISO_KERNEL=${ISO_KERNEL#vmlinuz-}
+fi
 test -n "$ISO_KERNEL"
 test -f "$ROOTFS_PATH/boot/booster.img-$ISO_KERNEL"
 # Record the actual inputs used by this non-reproducible rolling base.
@@ -56,10 +74,10 @@ cp "$ROOTFS_PATH/var/log/pearos-flatpak-manifest.txt" output/
     build.write_text(text)
     # Boot strings are visible branding; technical kernel arguments stay intact.
     for path in [out/'data/refind/EFI/boot/refind.conf',out/'data/refind/refind_linux.conf']:
-        path.write_text(path.read_text().replace('PikaOS','PearOS'))
+        path.write_text(path.read_text().replace('PikaOS','PearOS').replace('modules_load=nvidia ',''))
     return out
 
-def build(out):
+def build(out,variant="standard"):
     if os.environ.get('GITHUB_ACTIONS')!='true' or os.geteuid()!=0:
         raise SystemExit('ISO mutation is allowed only on disposable GitHub Actions workers as root')
     # All inputs must exist before privileged work begins.
@@ -67,7 +85,7 @@ def build(out):
     if len(debs)!=7: raise SystemExit('Build seven native packages first')
     bundles=ROOT/'.cache/artcraft'
     if len(list(bundles.glob('*.flatpak')))!=4: raise SystemExit('Fetch four verified ARTCRAFT bundles first')
-    prepare(out)
+    prepare(out,variant=variant)
     # Use OCI export, avoiding upstream image-mount assumptions in nested containers.
     image='git.pika-os.com/repo-tools/docker-images/pikaos-base:nestv3'
     run('podman','--storage-driver=vfs','pull',image)
@@ -89,6 +107,9 @@ def build(out):
     shutil.copytree(ROOT/'dist/debs',payload/'debs')
     shutil.copytree(bundles,payload/'flatpaks')
     shutil.copy(ROOT/'upstream.lock.json',payload/'upstream.lock.json')
+    if variant=='nvidia-mx250':
+        shutil.copy(out/'graphics-profile.json',payload/'graphics-profile.json')
+        shutil.copy(ROOT/'scripts/verify-nvidia.py',payload/'verify-nvidia.py')
     try:
         run('bash','build.sh',cwd=out)
     finally:
@@ -105,6 +126,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--build',action='store_true'); p.add_argument('--out',type=Path,default=ROOT/'build/iso')
     p.add_argument('--upstream',type=Path,help='Existing locked PikaOS checkout for preparation only')
+    p.add_argument('--variant',choices=['standard','nvidia-mx250'],default='standard')
     a=p.parse_args()
-    if a.build: build(a.out)
-    else: prepare(a.out,a.upstream)
+    if a.build: build(a.out,a.variant)
+    else: prepare(a.out,a.upstream,a.variant)

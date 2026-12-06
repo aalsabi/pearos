@@ -1,0 +1,18 @@
+{
+  "variant": "nvidia-mx250",
+  "gpu": "NVIDIA GeForce MX250",
+  "pci_ids": ["10de:1d13", "10de:1d52"],
+  "kernel_release": "6.18.55-pikaos",
+  "driver_version": "580.196.07",
+  "packages": {
+    "pika-nvidia-driver": "620.73.04-101pika1",
+    "nvidia-driver-580": "580.196.07-101pika2",
+    "kernel-pika-legacy": "7.3.5-101pika1",
+    "kernel-pika-lts-nvidia-580": "580.196.07-101pika2+6.18.55-101pika5",
+    "linux-image-6.18.55-pikaos": "6.18.55-101pika5",
+    "linux-headers-6.18.55-pikaos": "6.18.55-101pika5",
+    "linux-modules-nvidia-580-6.18.55-pikaos": "580.196.07-101pika2+6.18.55-101pika5"
+  },
+  "supported_gpu_source": "https://download.nvidia.com/XFree86/Linux-x86_64/580.95.05/README/supportedchips.html",
+  "physical_gpu_tested": false
+}
