@@ -2,7 +2,7 @@
 
 ## Native package checks
 
-Six real 0.1.2 `.deb` packages build: archive keyring/source, branding/animated boot, GNOME settings, Orbit extension/daemon, Dock, and explicit desktop dependency metapackage. [GitHub CI](https://github.com/aalsabi/pearos/actions/runs/47635984717) passed. The full six-test suite checks extracted payloads and PNG boot assets, source hash/tamper rejection, local ISO-build refusal, inherited-hook removal, byte-identical builds across two umasks, and isolated signed APT consumption/tamper rejection. GNOME schemas also compiled and returned the intended wallpaper, extensions, left controls and bottom dock settings in an isolated memory backend.
+Six real 0.1.2 `.deb` packages build: archive keyring/source, branding/animated boot, GNOME settings, Orbit extension/daemon, Dock, and explicit desktop dependency metapackage. [GitHub CI](https://github.com/aalsabi/pearos/actions/runs/47638615008) passed. The full eight-test suite checks extracted payloads and PNG boot assets, source hash/tamper rejection, local ISO-build refusal, inherited-hook removal, byte-identical builds across two umasks, and isolated signed APT consumption/tamper rejection. GNOME schemas also compiled and returned the intended wallpaper, extensions, left controls and bottom dock settings in an isolated memory backend.
 
 ## Signed APT checks
 
@@ -16,13 +16,16 @@ WordCraft 0.20.1, GridCraft 0.20.0, DeckCraft 0.20.0 and PdfCraft 0.23.2 upstrea
 
 ## ISO checks
 
-The [first image build](https://github.com/aalsabi/pearos/actions/runs/47634907228) completed package/Flatpak provisioning and policy checks and produced a complete ISO artifact. Its UEFI capture reached rEFInd, then showed a black display at 45, 120 and 300 seconds. This is a boot acceptance failure/unknown, not a passed desktop test. Serial direct-kernel diagnostics have been added to distinguish loader, kernel/root and graphics failures. It uses the earlier 0.1.0 payload, so it is retained for initial boot diagnostics, not as the final animated image. A subsequent build will include 0.1.2, the animated boot theme and PearOS APT activation. Preparation is pinned to the upstream GNOME builder; full builds run only on disposable privileged Actions workers.
+The [0.1.2 image build](https://github.com/aalsabi/pearos/actions/runs/47636642330) completed native package and all four Flatpak provisioning, policy checks, UEFI layout inspection and upload. [Download artifact 15982538356](https://github.com/aalsabi/pearos/actions/runs/47636642330/artifacts/15982538356) is 3,874,074,533 bytes (ZIP SHA256 a6a532d39ad5c66d3864599b84f98ab1dd7931c5b25bd879be824c5ed9a1ca83); its image is PearOS-GNOME-0.1.2-amd64-v3-26.12.06-4.iso. This is an experimental build, not an accepted installation image. Full builds run only on disposable privileged Actions workers.
 
 PikaOS OCI access works on the Actions worker despite a direct manifest probe returning 403 from the development environment. Actual container/package/Flatpak manifests and ISO SHA256 are recorded. GDM/Wayland is used, the inherited SDDM configuration hook is replaced, and final policy checks reject SDDM/Plasma/KWin and competing office apps.
 
 ## Boot animation and VM checks
 
-The 0.1.2 theme uses an original white PearOS logo, fade-in, smoothly interpolated actual boot progress and animated highlight on a near-black background. Password/question callbacks preserve input prompts. The UEFI evidence workflow captures frames at 15, 45, 120 and 300 seconds. QEMU's split OVMF firmware is supplied using read-only CODE pflash and a private copied VARS file; a bounded local firmware-only launch verified this configuration without host changes. The first image screenshots have been inspected: firmware menu appears, followed by a black display. The new animated image remains unaccepted until its screenshots and serial diagnostics are reviewed; a successful capture job alone does not constitute desktop acceptance.
+The 0.1.2 theme uses an original white PearOS logo, fade-in, smoothly interpolated actual boot progress and animated highlight on a near-black background. Password/question callbacks preserve input prompts. The UEFI evidence workflow captures frames at 15, 45, 120 and 300 seconds. QEMU's split OVMF firmware is supplied using read-only CODE pflash and a private copied VARS file; a bounded local firmware-only launch verified this configuration without host changes. Both the initial and animated image five-minute UEFI captures showed rEFInd followed by black frames. A successful capture job does not constitute desktop acceptance. The [600-second normal UEFI observation](https://github.com/aalsabi/pearos/actions/runs/47638687356) also failed visual acceptance: its final frame says “Display output is not active.” (artifact 15983785619). The normal EFI path and the Plymouth animation remain visually unverified.
+
+The [direct-kernel diagnostic](https://github.com/aalsabi/pearos/actions/runs/47637829165) mounted the live filesystem, initialized virtio DRM and started GDM. The [guest journal diagnostic](https://github.com/aalsabi/pearos/actions/runs/47638642166) then confirmed GDM autologin for pikaos, a Wayland session, GNOME Shell/mutter 51.0 and the session entering its running state. However, the final screen was black and a subsequent GNOME Shell process segfault was recorded around guest uptime 218 seconds. This does not establish the crash's library or cause, or prove the normal EFI path reaches the same state. Missing optional PAM keyring/ibus/RTKit components also appear in the log and need triage; they are not established as the crash cause. Preserve the logs before changing graphics or session configuration.
+
 
 ## Remaining integration and acceptance
 
@@ -30,4 +33,11 @@ Pending: actual Wayland login; all three extensions loaded; dock/panel visuals a
 
 PikaOS technical identifiers and installer backend remain intact. The installer embeds visible names in Rust translations and constants; its full PearOS branding requires a source rebuild and VM acceptance, rather than replacing package names or rewriting binary strings. Required installer development libraries are absent locally and were not installed on the host. About/GDM/installer identity should not be represented as fully finished.
 
-Latest runtime evidence: 0.1.2 ISO run 47636642330 built and uploaded successfully (artifact 15982538356, 3,874,074,533 bytes). Five-minute UEFI capture 47637823159 also showed a menu followed by black frames; the animation has not yet been visually verified. Direct-kernel diagnostic 47637829165 reached the live root, initialized virtio DRM, started GDM, and completed systemd userspace startup. This rules out a missing live filesystem in that diagnostic path, but does not prove the normal EFI path or GUI. Guest GDM/session journals and a longer EFI observation are the next acceptance checks. The local suite now has eight passing tests.
+
+## Next required work
+
+1. Obtain a GNOME Shell crash backtrace/library mapping in the disposable guest and compare the same image with an alternate virtual graphics configuration and a KVM-capable test. Do not assume the missing optional components caused the crash.
+2. Collect serial logs through the actual EFI loader path, preserving the image under test, to distinguish normal-loader behavior from the diagnostic direct-kernel path.
+3. After a real desktop appears, verify Plymouth frames/prompts, extension state and ARTCRAFT document workflows; then test installation and first installed boot on an expendable virtual disk. These checks must pass before calling this a release.
+
+No additional user permission or host installation is needed for those disposable CI diagnostics. The current delivered milestone is a working packaging/archive foundation with a built but unaccepted experimental ISO.
