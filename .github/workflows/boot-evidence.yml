@@ -1,46 +1,70 @@
-name: UEFI boot evidence
+name: TCG virtual hardware profiles
 on:
-  workflow_run:
-    workflows: ['Experimental GNOME ISO']
-    types: [completed]
   workflow_dispatch:
     inputs:
       run_id:
-        description: Successful ISO workflow run ID
+        description: Accepted ISO workflow run ID
         required: true
         type: string
-      seconds:
-        description: Boot observation duration
-        required: true
-        type: choice
-        default: '600'
-        options: ['600', '300']
 permissions:
   contents: read
   actions: read
 jobs:
-  capture:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+  profiles:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: max-virtio
+            cpu: max
+            video: virtio-vga
+          - name: haswell-virtio
+            cpu: Haswell-v3
+            video: virtio-vga
+          - name: haswell-vga
+            cpu: Haswell-v3
+            video: VGA
     steps:
       - uses: actions/checkout@v4
-      - name: Install VM tools in disposable worker
-        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 ovmf python3-pil
+      - name: Install disposable VM tools
+        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 ovmf python3-pil mtools
       - uses: actions/download-artifact@v4
         with:
           name: pearos-iso-build-evidence
-          run-id: ${{ inputs.run_id || github.event.workflow_run.id }}
+          run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
           path: build/downloaded-iso
-      - name: Observe ISO boot with UEFI in a VM
+      - name: Select test hardware without changing the guest image
+        env:
+          PROFILE_CPU: ${{ matrix.cpu }}
+          PROFILE_VIDEO: ${{ matrix.video }}
+          SOURCE_ISO_RUN: ${{ inputs.run_id }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, json, subprocess
+          cpu=os.environ['PROFILE_CPU'];video=os.environ['PROFILE_VIDEO']
+          assert cpu in ['max','Haswell-v3'] and video in ['virtio-vga','VGA']
+          p=pathlib.Path('scripts/boot_acceptance.py');s=p.read_text()
+          old="'host' if mode=='kvm' else 'max'";assert s.count(old)==1
+          s=s.replace(old,repr(cpu))
+          old="'-device','virtio-vga'";assert s.count(old)==1
+          s=s.replace(old,"'-device',"+repr(video));p.write_text(s)
+          pathlib.Path('build/profile-parameters.json').write_text(json.dumps(dict(cpu=cpu,video=video,iso_run=os.environ['SOURCE_ISO_RUN'],qemu=subprocess.check_output(['qemu-system-x86_64','--version'],text=True)),indent=2))
+          PY
+      - name: Observe actual TCG boot with all acceptance checks
         run: |
           image=$(find build/downloaded-iso -name '*.iso' -print -quit)
           test -n "$image"
-          sudo python3 scripts/capture-boot.py --iso "$image" --out build/boot-evidence --seconds ${{ inputs.seconds || 300 }}
+          python3 scripts/boot_acceptance.py --iso "$image" --out build/profile-evidence --seconds 600 --accel tcg
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pearos-uefi-boot-evidence
-          path: build/boot-evidence/
+          name: pearos-tcg-${{ matrix.name }}
+          path: |
+            build/profile-parameters.json
+            build/profile-evidence/*.png
+            build/profile-evidence/*.json
+            build/profile-evidence/*.log
           if-no-files-found: warn
