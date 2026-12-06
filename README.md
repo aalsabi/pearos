@@ -52,3 +52,5 @@ The ISO workflow now refuses to upload an image unless a disposable UEFI VM show
 The observer changes only the EFI command line in a scratch copy to attach a temporary serial probe. It leaves the input ISO, kernel, initrd and root filesystem unchanged, adds no network or writable host share, and uploads only PNG/JSON/log evidence on failure. It does not force a session active to conceal a handoff failure. This is VM acceptance, not a claim of hardware or installer certification.
 
 Local package-integration evidence: [desktop](docs/evidence/native-0.1.3/desktop.png), [boot](docs/evidence/native-0.1.3/boot.png), [acceptance](docs/evidence/native-0.1.3/native-acceptance.json).
+
+The VM test moves the pointer one pixel every minute to prevent ordinary inactivity blanking during a long observation. Session activation remains GDM's responsibility. The actual accelerator is recorded; KVM and TCG outcomes are reported separately.

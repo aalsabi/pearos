@@ -81,3 +81,18 @@ class BootAcceptanceTests(unittest.TestCase):
             if crash:
                 self.assertIn('PEAROS_DMESG ',output.getvalue(),'Kernel fault location must survive session shutdown')
                 self.assertIn('PEAROS_SHELL_JOURNAL ',output.getvalue(),'Retain the Shell journal rather than only the noisy final user teardown')
+
+    def test_keep_awake_uses_only_small_bounded_pointer_motion(self):
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('activity',ROOT/'scripts/boot_acceptance.py')
+        m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+        calls=[]
+        def call(*args):calls.append(args)
+        self.assertTrue(hasattr(m,'keep_awake'),'Prevent inactivity blanking without changing guest policy or activating a hidden user')
+        last=m.keep_awake(call,59,0);self.assertEqual(calls,[])
+        last=m.keep_awake(call,60,last);self.assertEqual(last,60)
+        m.keep_awake(call,61,last);self.assertEqual(len(calls),1)
+        m.keep_awake(call,120,last);self.assertEqual(len(calls),2)
+        for command,args in calls:
+            self.assertEqual(command,'input-send-event')
+            self.assertEqual(args,{'events':[{'type':'rel','data':{'axis':'x','value':1}}]})

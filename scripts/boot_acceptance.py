@@ -142,6 +142,13 @@ def prepare_copy(iso,out):
     with copy.open('r+b') as f:f.seek(offset);f.write(efi.read_bytes())
     return copy
 
+def keep_awake(call,elapsed,last_input):
+    # A real desktop may intentionally blank after five minutes without input.
+    # Keep the test active without clicking, logging in or switching sessions.
+    if elapsed-last_input<60:return last_input
+    call('input-send-event',{'events':[{'type':'rel','data':{'axis':'x','value':1}}]})
+    return elapsed
+
 def observe(iso,out,seconds,accel):
     if not 120<=seconds<=600:raise ValueError('Observation must be 120–600 seconds')
     if out.exists():raise ValueError('Use a fresh evidence directory')
@@ -155,7 +162,7 @@ def observe(iso,out,seconds,accel):
         shutil.copy(variables,out/'vars.fd')
         mode=('kvm' if os.access('/dev/kvm',os.R_OK|os.W_OK) else 'tcg') if accel=='auto' else accel
         args=['qemu-system-x86_64','-machine','q35','-accel','kvm' if mode=='kvm' else 'tcg,thread=multi','-cpu','host' if mode=='kvm' else 'max','-m','4096','-smp','2','-drive','if=pflash,format=raw,unit=0,readonly=on,file='+str(code),'-drive','if=pflash,format=raw,unit=1,file='+str(out/'vars.fd'),'-boot','d','-cdrom',str(copy),'-display','none','-device','virtio-vga','-nic','none','-serial','unix:serial.sock,server=on,wait=off','-qmp','unix:qmp.sock,server=on,wait=off','-no-reboot']
-        (out/'command.json').write_text(json.dumps(args,indent=2));evidence['accelerator']=mode
+        (out/'command.json').write_text(json.dumps(args,indent=2));evidence['accelerator']=mode;evidence['activity']='One-pixel relative pointer motion every 60 seconds to prevent inactivity blanking'
         with (out/'qemu.log').open('w') as log:process=subprocess.Popen(args,cwd=out,stdout=log,stderr=subprocess.STDOUT)
         started=time.monotonic()
         while not all((out/x).exists() for x in ['qmp.sock','serial.sock']):
@@ -169,7 +176,7 @@ def observe(iso,out,seconds,accel):
                 if 'error' in r:raise RuntimeError(r['error'])
                 if 'return' in r:return r['return']
         call('qmp_capabilities');serial=connect_unix(out/'serial.sock');serial.setblocking(False)
-        buffer=b'';next_frame=0
+        buffer=b'';next_frame=0;last_input=0
         with (out/'serial.log').open('wb') as raw:
             while time.monotonic()-started<seconds:
                 elapsed=time.monotonic()-started
@@ -183,6 +190,7 @@ def observe(iso,out,seconds,accel):
                         if b'PEAROS_PROBE ' not in line:continue
                         p=json.loads(line.split(b'PEAROS_PROBE ',1)[1].strip());p['host_seconds']=round(elapsed,2);probes.append(p)
                         print('Guest probe:',json.dumps({'seconds':round(elapsed),'healthy':assess_probe(p)['accepted'],'pid':p.get('shell_pid'),'foreground':p.get('foreground')}),flush=True)
+                last_input=keep_awake(call,elapsed,last_input)
                 if elapsed>=next_frame:
                     frame=out/f'frame-{int(elapsed):03}.ppm';call('screendump',{'filename':str(frame)})
                     from PIL import Image
