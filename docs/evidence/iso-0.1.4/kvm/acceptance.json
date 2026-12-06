@@ -1,0 +1,14 @@
+{
+  "accepted": true,
+  "input_iso": "PearOS-GNOME-0.1.4-amd64-v3-26.12.06-4.iso",
+  "sha256": "b59009bda6bb418215f66bb49e3e9a46889f1498b66c8d04172f6e3268d1bdac",
+  "accelerator": "kvm",
+  "activity": "One-pixel relative pointer motion every 60 seconds to prevent inactivity blanking",
+  "fresh_probe": true,
+  "stable_user": true,
+  "desktop_frame": true,
+  "animated_boot": true,
+  "guest_crash": false,
+  "probe_count": 188,
+  "observed_seconds": 600
+}

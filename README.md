@@ -2,9 +2,11 @@
 
 Experimental **PikaOS-based GNOME / Wayland** desktop foundation. GDM is the display manager. There is no KDE or SDDM desktop configuration in the PearOS overlay.
 
-**This remains an experimental desktop foundation.** Version 0.1.3 passed a fresh ISO UEFI/KVM test for 600 seconds with actual animated Plymouth, a stable foreground GNOME/Wayland desktop and all three extensions ACTIVE. A separate normal unmodified ISO boot reached the desktop too. Fresh ISO upload is gated on boot acceptance; installer and hardware acceptance remain separate in [STATUS.md](docs/STATUS.md).
+**Version 0.1.4 passed actual fresh-image UEFI boot on both KVM and QEMU TCG for 600 seconds each**, with animated Plymouth, one stable foreground GNOME/Wayland Shell, all three extensions ACTIVE and a final desktop, without a guest crash. The packaged software-renderer fallback was observed only in TCG. Image upload was conditional on both tests passing.
 
-Version **0.1.4 is a compatibility candidate**: its executable environment generator enables the tested SSE4.1 software-renderer fallback only under QEMU without KVM. The same600s diagnostic passed where three hardware controls and a128-bit vector-width control crashed. Fresh0.1.4 ISO acceptance requires both accelerated and TCG VM gates; no0.1.4 image or signed archive is published yet.
+[Download the tested ISO](https://github.com/aalsabi/pearos/actions/runs/47661062183/artifacts/15992713381) · [build and acceptance](https://github.com/aalsabi/pearos/actions/runs/47661062183) · [detailed status and remaining work](docs/STATUS.md).
+
+This remains an experimental live-desktop foundation. Installer, hardware and broader application acceptance are separate from the verified boot milestone.
 
 ## Native packages
 
@@ -53,6 +55,8 @@ The ISO workflow now refuses to upload an image unless a disposable UEFI VM show
 
 The observer changes only the EFI command line in a scratch copy to attach a temporary serial probe. It leaves the input ISO, kernel, initrd and root filesystem unchanged, adds no network or writable host share, and uploads only PNG/JSON/log evidence on failure. It does not force a session active to conceal a handoff failure. This is VM acceptance, not a claim of hardware or installer certification.
 
-Local package-integration evidence: [desktop](docs/evidence/native-0.1.3/desktop.png), [boot](docs/evidence/native-0.1.3/boot.png), [acceptance](docs/evidence/native-0.1.3/native-acceptance.json).
+Earlier local package-integration evidence: [desktop](docs/evidence/native-0.1.3/desktop.png), [boot](docs/evidence/native-0.1.3/boot.png), [acceptance](docs/evidence/native-0.1.3/native-acceptance.json).
 
 The VM test moves the pointer one pixel every minute to prevent ordinary inactivity blanking during a long observation. Session activation remains GDM's responsibility. The actual accelerator is recorded; KVM and TCG outcomes are reported separately.
+
+Fresh 0.1.4 image proof: [KVM desktop](docs/evidence/iso-0.1.4/kvm/desktop-final.png), [KVM acceptance](docs/evidence/iso-0.1.4/kvm/acceptance.json), [TCG desktop](docs/evidence/iso-0.1.4/tcg/desktop-final.png), [TCG acceptance](docs/evidence/iso-0.1.4/tcg/acceptance.json).

@@ -1,0 +1,84 @@
+{
+  "version": "0.1.4",
+  "source_commit": "31f8c51ec87f324699d9c626c84c597401a12818",
+  "iso_name": "PearOS-GNOME-0.1.4-amd64-v3-26.12.06-4.iso",
+  "iso_sha256": "b59009bda6bb418215f66bb49e3e9a46889f1498b66c8d04172f6e3268d1bdac",
+  "iso_run": 47661062183,
+  "iso_artifact_id": 15992713381,
+  "iso_artifact_zip_sha256": "6ddc460e459d1c28e335e90f7ae6912ef534e443c38888b3869c97002c741bfa",
+  "iso_artifact_expires": "2027-03-06",
+  "kvm": {
+    "accepted": true,
+    "input_iso": "PearOS-GNOME-0.1.4-amd64-v3-26.12.06-4.iso",
+    "sha256": "b59009bda6bb418215f66bb49e3e9a46889f1498b66c8d04172f6e3268d1bdac",
+    "accelerator": "kvm",
+    "activity": "One-pixel relative pointer motion every 60 seconds to prevent inactivity blanking",
+    "fresh_probe": true,
+    "stable_user": true,
+    "desktop_frame": true,
+    "animated_boot": true,
+    "guest_crash": false,
+    "probe_count": 188,
+    "observed_seconds": 600
+  },
+  "tcg": {
+    "accepted": true,
+    "input_iso": "PearOS-GNOME-0.1.4-amd64-v3-26.12.06-4.iso",
+    "sha256": "b59009bda6bb418215f66bb49e3e9a46889f1498b66c8d04172f6e3268d1bdac",
+    "accelerator": "tcg",
+    "activity": "One-pixel relative pointer motion every 60 seconds to prevent inactivity blanking",
+    "fresh_probe": true,
+    "stable_user": true,
+    "desktop_frame": true,
+    "animated_boot": true,
+    "guest_crash": false,
+    "probe_count": 107,
+    "observed_seconds": 600
+  },
+  "normal_uefi_run": 47663557399,
+  "normal_uefi": {
+    "iso": "PearOS-GNOME-0.1.4-amd64-v3-26.12.06-4.iso",
+    "sha256": "b59009bda6bb418215f66bb49e3e9a46889f1498b66c8d04172f6e3268d1bdac",
+    "accelerator": "kvm",
+    "diagnostic_kernel": false,
+    "activity": "One-pixel pointer movement each minute",
+    "planned_keyboard_actions": []
+  },
+  "apt_run": 47663487868,
+  "apt": {
+    "url": "https://aalsabi.github.io/pearos/",
+    "version": "0.1.4",
+    "fingerprint": "9CCC95AACD227D80BF28955EF5FB8B5F90B656B7",
+    "packages": {
+      "pearos-archive-keyring_0.1.4_all.deb": "11eb8884376352f533675f07b1b5a800132b28ab50db4924c1845d092f5c6f08",
+      "pearos-boot_0.1.4_amd64.deb": "439ac718620cedbc043d4b6179cc0e725531493bb3d01c9c84e3d7c429a2b919",
+      "pearos-branding_0.1.4_all.deb": "39d54fcdc1b181ef8a1c0f9af1c9b83a658e452b5afa8ff8137184c9abfeae2c",
+      "pearos-desktop_0.1.4_all.deb": "9523ca9eed85ce970ff0bccd41ed735445218fb6a6a8d2ed5cf77c5cfd34126b",
+      "pearos-dock_0.1.4_all.deb": "02b0253640a79ed880ff16e843c2c4695782c61c3d3f14198bc47ad2f002cb26",
+      "pearos-orbit_0.1.4_all.deb": "28a4713e5f2a4e3df7f87f15b15e9127f2ec472ba4b01db7576e92ad080decba",
+      "pearos-settings_0.1.4_all.deb": "f67aea004fce9040d25ff1ff5a144261bb589faaa2044b9a08cb7f66cd003760"
+    },
+    "native_ci_run": 47660991854,
+    "checks": [
+      "HTTPS trust anchor match",
+      "GPG InRelease verification",
+      "isolated APT update",
+      "all seven packages downloaded",
+      "SHA256 equals independent native CI"
+    ],
+    "host_installation": false
+  },
+  "native_ci_run": 47660991854,
+  "python_tests": 17,
+  "go_regressions": 2,
+  "host_modified": false,
+  "remaining_acceptance": [
+    "hardware/GPU/HiDPI",
+    "installer disk installation and first installed boot",
+    "Secure Boot",
+    "encrypted disk prompts",
+    "Orbit actual and fallback application menus",
+    "ARTCRAFT GUI/document round-trip and third-party font audit",
+    "complete installer/About/app redesign branding"
+  ]
+}

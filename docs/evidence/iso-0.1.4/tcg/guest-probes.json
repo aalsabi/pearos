@@ -1,0 +1,1628 @@
+[
+  {
+    "active": false,
+    "type": "",
+    "foreground": false,
+    "gdm": false,
+    "shell_pid": "",
+    "extensions": [],
+    "crash": false,
+    "uptime": 71.58,
+    "renderer_fallback": false,
+    "host_seconds": 81.63
+  },
+  {
+    "active": false,
+    "type": "",
+    "foreground": false,
+    "gdm": false,
+    "shell_pid": "",
+    "extensions": [],
+    "crash": false,
+    "uptime": 80.78,
+    "renderer_fallback": false,
+    "host_seconds": 90.82
+  },
+  {
+    "active": false,
+    "type": "",
+    "foreground": false,
+    "gdm": false,
+    "shell_pid": "",
+    "extensions": [],
+    "crash": false,
+    "uptime": 89.2,
+    "renderer_fallback": false,
+    "host_seconds": 99.27
+  },
+  {
+    "active": false,
+    "type": "",
+    "foreground": false,
+    "gdm": false,
+    "shell_pid": "",
+    "extensions": [],
+    "crash": false,
+    "uptime": 95.19,
+    "renderer_fallback": false,
+    "host_seconds": 105.22
+  },
+  {
+    "active": false,
+    "type": "",
+    "foreground": false,
+    "gdm": false,
+    "shell_pid": "",
+    "extensions": [],
+    "crash": false,
+    "uptime": 101.27,
+    "renderer_fallback": false,
+    "host_seconds": 111.3
+  },
+  {
+    "active": false,
+    "type": "",
+    "foreground": false,
+    "gdm": false,
+    "shell_pid": "",
+    "extensions": [],
+    "crash": false,
+    "uptime": 106.99,
+    "renderer_fallback": false,
+    "host_seconds": 117.01
+  },
+  {
+    "active": false,
+    "type": "",
+    "foreground": false,
+    "gdm": false,
+    "shell_pid": "",
+    "extensions": [],
+    "crash": false,
+    "uptime": 111.52,
+    "renderer_fallback": false,
+    "host_seconds": 121.55
+  },
+  {
+    "active": false,
+    "type": "wayland",
+    "foreground": false,
+    "gdm": true,
+    "shell_pid": "",
+    "extensions": [],
+    "crash": false,
+    "uptime": 115.83,
+    "renderer_fallback": false,
+    "host_seconds": 125.85
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "",
+    "extensions": [],
+    "crash": false,
+    "uptime": 123.59,
+    "renderer_fallback": false,
+    "host_seconds": 133.64
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "",
+    "extensions": [],
+    "crash": false,
+    "uptime": 129.62,
+    "renderer_fallback": false,
+    "host_seconds": 139.65
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [],
+    "crash": false,
+    "uptime": 134.37,
+    "renderer_fallback": true,
+    "host_seconds": 144.4
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [],
+    "crash": false,
+    "uptime": 138.79,
+    "renderer_fallback": true,
+    "host_seconds": 148.82
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [],
+    "crash": false,
+    "uptime": 142.77,
+    "renderer_fallback": true,
+    "host_seconds": 152.79
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [],
+    "crash": false,
+    "uptime": 147.32,
+    "renderer_fallback": true,
+    "host_seconds": 157.34
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [],
+    "crash": false,
+    "uptime": 153.19,
+    "renderer_fallback": true,
+    "host_seconds": 163.4
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [],
+    "crash": false,
+    "uptime": 162.3,
+    "renderer_fallback": true,
+    "host_seconds": 172.33
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [],
+    "crash": false,
+    "uptime": 171.85,
+    "renderer_fallback": true,
+    "host_seconds": 181.88
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [],
+    "crash": false,
+    "uptime": 180.79,
+    "renderer_fallback": true,
+    "host_seconds": 190.81
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [],
+    "crash": false,
+    "uptime": 189.52,
+    "renderer_fallback": true,
+    "host_seconds": 199.54
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [],
+    "crash": false,
+    "uptime": 198.69,
+    "renderer_fallback": true,
+    "host_seconds": 208.71
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [],
+    "crash": false,
+    "uptime": 205.2,
+    "renderer_fallback": true,
+    "host_seconds": 215.25
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 211.83,
+    "renderer_fallback": true,
+    "host_seconds": 221.86
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 218.47,
+    "renderer_fallback": true,
+    "host_seconds": 228.49
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 226.25,
+    "renderer_fallback": true,
+    "host_seconds": 236.27
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 232.53,
+    "renderer_fallback": true,
+    "host_seconds": 242.55
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 238.39,
+    "renderer_fallback": true,
+    "host_seconds": 248.41
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 243.24,
+    "renderer_fallback": true,
+    "host_seconds": 253.26
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 247.95,
+    "renderer_fallback": true,
+    "host_seconds": 257.97
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 252.24,
+    "renderer_fallback": true,
+    "host_seconds": 262.26
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 256.6,
+    "renderer_fallback": true,
+    "host_seconds": 266.62
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 261.84,
+    "renderer_fallback": true,
+    "host_seconds": 271.87
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 266.27,
+    "renderer_fallback": true,
+    "host_seconds": 276.29
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 270.93,
+    "renderer_fallback": true,
+    "host_seconds": 280.95
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 275.22,
+    "renderer_fallback": true,
+    "host_seconds": 285.24
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 279.62,
+    "renderer_fallback": true,
+    "host_seconds": 289.64
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 283.87,
+    "renderer_fallback": true,
+    "host_seconds": 293.89
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 288.03,
+    "renderer_fallback": true,
+    "host_seconds": 298.05
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 292.1,
+    "renderer_fallback": true,
+    "host_seconds": 302.12
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 296.27,
+    "renderer_fallback": true,
+    "host_seconds": 306.28
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 300.36,
+    "renderer_fallback": true,
+    "host_seconds": 310.37
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 304.51,
+    "renderer_fallback": true,
+    "host_seconds": 314.52
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 309.85,
+    "renderer_fallback": true,
+    "host_seconds": 319.88
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 314.23,
+    "renderer_fallback": true,
+    "host_seconds": 324.25
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 318.57,
+    "renderer_fallback": true,
+    "host_seconds": 328.59
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 322.79,
+    "renderer_fallback": true,
+    "host_seconds": 332.89
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 326.96,
+    "renderer_fallback": true,
+    "host_seconds": 336.98
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 331.19,
+    "renderer_fallback": true,
+    "host_seconds": 341.21
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 335.37,
+    "renderer_fallback": true,
+    "host_seconds": 345.39
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 339.5,
+    "renderer_fallback": true,
+    "host_seconds": 349.52
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 343.64,
+    "renderer_fallback": true,
+    "host_seconds": 353.66
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 347.68,
+    "renderer_fallback": true,
+    "host_seconds": 357.7
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 351.73,
+    "renderer_fallback": true,
+    "host_seconds": 361.75
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 355.89,
+    "renderer_fallback": true,
+    "host_seconds": 365.91
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 359.99,
+    "renderer_fallback": true,
+    "host_seconds": 370.01
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 364.17,
+    "renderer_fallback": true,
+    "host_seconds": 374.19
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 368.39,
+    "renderer_fallback": true,
+    "host_seconds": 378.48
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 372.55,
+    "renderer_fallback": true,
+    "host_seconds": 382.57
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 376.77,
+    "renderer_fallback": true,
+    "host_seconds": 386.79
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 380.91,
+    "renderer_fallback": true,
+    "host_seconds": 390.92
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 385.31,
+    "renderer_fallback": true,
+    "host_seconds": 395.34
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 389.64,
+    "renderer_fallback": true,
+    "host_seconds": 399.66
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 393.84,
+    "renderer_fallback": true,
+    "host_seconds": 403.86
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 397.87,
+    "renderer_fallback": true,
+    "host_seconds": 407.89
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 401.93,
+    "renderer_fallback": true,
+    "host_seconds": 411.95
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 406.02,
+    "renderer_fallback": true,
+    "host_seconds": 416.04
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 410.13,
+    "renderer_fallback": true,
+    "host_seconds": 420.14
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 414.6,
+    "renderer_fallback": true,
+    "host_seconds": 424.61
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 418.77,
+    "renderer_fallback": true,
+    "host_seconds": 428.86
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 423.05,
+    "renderer_fallback": true,
+    "host_seconds": 433.07
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 427.16,
+    "renderer_fallback": true,
+    "host_seconds": 437.18
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 431.29,
+    "renderer_fallback": true,
+    "host_seconds": 441.31
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 435.44,
+    "renderer_fallback": true,
+    "host_seconds": 445.46
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 439.64,
+    "renderer_fallback": true,
+    "host_seconds": 449.66
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 447.79,
+    "renderer_fallback": true,
+    "host_seconds": 457.8
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 451.95,
+    "renderer_fallback": true,
+    "host_seconds": 461.96
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 456.1,
+    "renderer_fallback": true,
+    "host_seconds": 466.12
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 460.22,
+    "renderer_fallback": true,
+    "host_seconds": 470.24
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 464.68,
+    "renderer_fallback": true,
+    "host_seconds": 474.7
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 469.03,
+    "renderer_fallback": true,
+    "host_seconds": 479.12
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 473.23,
+    "renderer_fallback": true,
+    "host_seconds": 483.25
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 477.27,
+    "renderer_fallback": true,
+    "host_seconds": 487.28
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 481.3,
+    "renderer_fallback": true,
+    "host_seconds": 491.32
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 485.35,
+    "renderer_fallback": true,
+    "host_seconds": 495.37
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 489.51,
+    "renderer_fallback": true,
+    "host_seconds": 499.52
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 493.63,
+    "renderer_fallback": true,
+    "host_seconds": 503.65
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 497.92,
+    "renderer_fallback": true,
+    "host_seconds": 507.94
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 502.1,
+    "renderer_fallback": true,
+    "host_seconds": 512.12
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 506.37,
+    "renderer_fallback": true,
+    "host_seconds": 516.39
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 510.54,
+    "renderer_fallback": true,
+    "host_seconds": 520.56
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 514.64,
+    "renderer_fallback": true,
+    "host_seconds": 524.74
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 518.87,
+    "renderer_fallback": true,
+    "host_seconds": 528.89
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 522.91,
+    "renderer_fallback": true,
+    "host_seconds": 532.93
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 527.04,
+    "renderer_fallback": true,
+    "host_seconds": 537.06
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 531.23,
+    "renderer_fallback": true,
+    "host_seconds": 541.24
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 535.5,
+    "renderer_fallback": true,
+    "host_seconds": 545.52
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 539.7,
+    "renderer_fallback": true,
+    "host_seconds": 549.71
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 544.8,
+    "renderer_fallback": true,
+    "host_seconds": 554.92
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 548.95,
+    "renderer_fallback": true,
+    "host_seconds": 558.97
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 553.01,
+    "renderer_fallback": true,
+    "host_seconds": 563.03
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 557.14,
+    "renderer_fallback": true,
+    "host_seconds": 567.16
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 561.25,
+    "renderer_fallback": true,
+    "host_seconds": 571.27
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 565.31,
+    "renderer_fallback": true,
+    "host_seconds": 575.33
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 569.48,
+    "renderer_fallback": true,
+    "host_seconds": 579.5
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 573.67,
+    "renderer_fallback": true,
+    "host_seconds": 583.69
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 577.79,
+    "renderer_fallback": true,
+    "host_seconds": 587.8
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 581.97,
+    "renderer_fallback": true,
+    "host_seconds": 591.99
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2407",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 586.11,
+    "renderer_fallback": true,
+    "host_seconds": 596.13
+  }
+]

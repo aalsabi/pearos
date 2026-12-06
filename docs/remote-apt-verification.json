@@ -1,17 +1,17 @@
 {
   "url": "https://aalsabi.github.io/pearos/",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "fingerprint": "9CCC95AACD227D80BF28955EF5FB8B5F90B656B7",
   "packages": {
-    "pearos-archive-keyring_0.1.3_all.deb": "707a3d6c66ff1837ebb3c332115051f84a91865324534bf7d825698d9236dd6d",
-    "pearos-boot_0.1.3_amd64.deb": "5f13aa46a25bd9c45ec6161904f28cfe28df2837f9f48aa89e5ba012120c45f2",
-    "pearos-branding_0.1.3_all.deb": "45b063f762617b2ee4fab106b0b451fcfaa235d0b5554fd642e31447094148ff",
-    "pearos-desktop_0.1.3_all.deb": "c8b2b3d73b9795e5324dbd53dc1725bf04b31292153a27447942de40a220974e",
-    "pearos-dock_0.1.3_all.deb": "21e3ae83de7bceae21ce4c397b9fd07e78370ff044e8a0a4dd9ab10d74e44a2b",
-    "pearos-orbit_0.1.3_all.deb": "64a28f298760bc21665bbff489254cf4fb264f715f313a03b9cfa7a2a7612726",
-    "pearos-settings_0.1.3_all.deb": "a0971dcf524f09c2de2066a07f0f523f6ddcb58d73217d76798be8833a639e2b"
+    "pearos-archive-keyring_0.1.4_all.deb": "11eb8884376352f533675f07b1b5a800132b28ab50db4924c1845d092f5c6f08",
+    "pearos-boot_0.1.4_amd64.deb": "439ac718620cedbc043d4b6179cc0e725531493bb3d01c9c84e3d7c429a2b919",
+    "pearos-branding_0.1.4_all.deb": "39d54fcdc1b181ef8a1c0f9af1c9b83a658e452b5afa8ff8137184c9abfeae2c",
+    "pearos-desktop_0.1.4_all.deb": "9523ca9eed85ce970ff0bccd41ed735445218fb6a6a8d2ed5cf77c5cfd34126b",
+    "pearos-dock_0.1.4_all.deb": "02b0253640a79ed880ff16e843c2c4695782c61c3d3f14198bc47ad2f002cb26",
+    "pearos-orbit_0.1.4_all.deb": "28a4713e5f2a4e3df7f87f15b15e9127f2ec472ba4b01db7576e92ad080decba",
+    "pearos-settings_0.1.4_all.deb": "f67aea004fce9040d25ff1ff5a144261bb589faaa2044b9a08cb7f66cd003760"
   },
-  "native_ci_run": 47652898473,
+  "native_ci_run": 47660991854,
   "checks": [
     "HTTPS trust anchor match",
     "GPG InRelease verification",
