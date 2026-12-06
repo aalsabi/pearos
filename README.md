@@ -2,7 +2,7 @@
 
 Experimental **PikaOS-based GNOME / Wayland** desktop foundation. GDM is the display manager. There is no KDE or SDDM desktop configuration in the PearOS overlay.
 
-**This remains an experimental desktop foundation.** Version 0.1.3 boot fixes have passed an actual local UEFI/Wayland VM test with real package installation, animated Plymouth, and a foreground desktop. Fresh ISO upload is gated on boot acceptance; installer and hardware acceptance remain separate in [STATUS.md](docs/STATUS.md).
+**This remains an experimental desktop foundation.** Version 0.1.3 passed a fresh ISO UEFI/KVM test for 600 seconds with actual animated Plymouth, a stable foreground GNOME/Wayland desktop and all three extensions ACTIVE. A separate normal unmodified ISO boot reached the desktop too. Fresh ISO upload is gated on boot acceptance; installer and hardware acceptance remain separate in [STATUS.md](docs/STATUS.md).
 
 ## Native packages
 
