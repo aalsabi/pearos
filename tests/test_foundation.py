@@ -74,6 +74,12 @@ class FoundationTests(unittest.TestCase):
             self.assertIn('SHA256 mismatch', p.stderr)
             self.assertFalse((tmp/'out/wordcraft.flatpak').exists())
 
+    def test_guest_journal_requires_diagnostic_mode(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=run('python3',str(ROOT/'scripts/capture-boot.py'),'--iso',str(ROOT/'README.md'),'--out',tmp,'--guest-journal')
+            self.assertNotEqual(p.returncode,0)
+            self.assertIn('requires --diagnostic-kernel',p.stderr)
+
     # Catches accidentally running a privileged image mutation on this machine.
     def test_iso_build_refuses_local_host(self):
         env = dict(os.environ)

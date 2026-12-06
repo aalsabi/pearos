@@ -27,7 +27,7 @@ jobs:
         run: |
           image=$(find build/downloaded-iso -name '*.iso' -print -quit)
           test -n "$image"
-          python3 scripts/capture-boot.py --iso "$image" --out build/kernel-diagnostic --seconds 180 --diagnostic-kernel
+          python3 scripts/capture-boot.py --iso "$image" --out build/kernel-diagnostic --seconds 300 --diagnostic-kernel --guest-journal
       - uses: actions/upload-artifact@v4
         if: always()
         with:

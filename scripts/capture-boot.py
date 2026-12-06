@@ -14,7 +14,9 @@ p.add_argument('--iso',type=Path,required=True)
 p.add_argument('--out',type=Path,required=True)
 p.add_argument('--seconds',type=int,default=300)
 p.add_argument('--diagnostic-kernel',action='store_true',help='Boot extracted kernel/initrd directly with serial logging; isolates rEFInd from kernel/root failures')
+p.add_argument('--guest-journal',action='store_true',help='Use a transient guest service to print GDM/session journals to the guest console')
 a=p.parse_args()
+if a.guest_journal and not a.diagnostic_kernel: raise SystemExit('--guest-journal requires --diagnostic-kernel')
 if not a.iso.is_file(): raise SystemExit('ISO file is missing')
 if not 1<=a.seconds<=600: raise SystemExit('Boot observation must be bounded to 1–600 seconds')
 a.out.mkdir(parents=True,exist_ok=True)
@@ -42,6 +44,10 @@ if a.diagnostic_kernel:
         index=args.index(value);del args[index-1:index+1]
     index=args.index('-boot');del args[index:index+2]
     args+=['-kernel',str(kernel),'-initrd',str(initrd),'-append',f'boot=live booster.loadcdrom booster.skiproot ISO_LABEL_NAME="{label}" VTOY_ISO_NAME="{a.iso.name}" console=tty0 console=ttyS0,115200n8 loglevel=7 ignore_loglevel rd.debug systemd.log_target=console']
+    if a.guest_journal:
+        guest_script='exec >/dev/console 2>&1; systemctl start graphical.target --no-block; sleep 90; echo PEAROS_GUEST_JOURNAL; systemctl status gdm.service --no-pager; journalctl -b -u gdm.service --no-pager -n 100; loginctl list-sessions --no-pager; journalctl -b --no-pager -n 240'
+        run_command="/bin/sh -c '"+guest_script+"'"
+        args[-1]+=' systemd.mask=serial-getty@ttyS0.service systemd.run="'+run_command+'" systemd.run_success_action=none systemd.run_failure_action=none'
 (out/'command.json').write_text(json.dumps(args,indent=2))
 with (out/'qemu.log').open('w') as log:
     process=subprocess.Popen(args,stdout=log,stderr=subprocess.STDOUT)
