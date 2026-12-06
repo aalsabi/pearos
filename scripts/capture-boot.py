@@ -31,7 +31,7 @@ if not firmware: raise SystemExit('Matching OVMF UEFI CODE/VARS firmware is miss
 variables=out/'OVMF_VARS.fd'
 shutil.copy(firmware[1],variables)
 kvm=os.access('/dev/kvm',os.R_OK|os.W_OK)
-(out/'observation.json').write_text(json.dumps({'iso':a.iso.name,'sha256':hashlib.file_digest(a.iso.open('rb'),'sha256').hexdigest(),'accelerator':'kvm' if kvm else 'tcg','diagnostic_kernel':a.diagnostic_kernel,'activity':'One-pixel relative pointer movement each minute'},indent=2))
+(out/'observation.json').write_text(json.dumps({'iso':a.iso.name,'sha256':hashlib.file_digest(a.iso.open('rb'),'sha256').hexdigest(),'accelerator':'kvm' if kvm else 'tcg','diagnostic_kernel':a.diagnostic_kernel,'activity':'One-pixel pointer movement each minute; Escape after 120s, Alt-F4 after 180s to exercise the normal desktop'},indent=2))
 args=['qemu-system-x86_64','-machine','q35','-accel','kvm' if kvm else 'tcg,thread=multi','-cpu','host' if kvm else 'max','-m','4096','-smp','2','-drive','if=pflash,format=raw,unit=0,readonly=on,file='+str(firmware[0]),'-drive','if=pflash,format=raw,unit=1,file='+str(variables),'-boot','d','-cdrom',str(a.iso.resolve()),'-display','none','-device','virtio-vga','-nic','none','-serial','file:'+str(out/'serial.log'),'-qmp','unix:'+str(monitor)+',server=on,wait=off','-no-reboot']
 if a.diagnostic_kernel:
     from efi_boot import extract_efi_image,read_iso_label
@@ -73,7 +73,7 @@ with (out/'qemu.log').open('w') as log:
             command('qmp_capabilities')
             from PIL import Image
             last_input=0
-            for seconds in sorted(set([x for x in [15,45,120,a.seconds] if x<=a.seconds])):
+            for seconds in sorted(set([x for x in [5,7,9,11,13,15,18,20,25,45,120,180,210,a.seconds] if x<=a.seconds])):
                 while time.monotonic()-started<seconds:
                     if process.poll() is not None:
                         raise SystemExit('QEMU exited before boot observation completed; inspect qemu.log')
@@ -83,6 +83,8 @@ with (out/'qemu.log').open('w') as log:
                 command('screendump',{'filename':str(ppm)})
                 Image.open(ppm).save(ppm.with_suffix('.png'))
                 print(f'Captured boot frame at {seconds}s',flush=True)
+                if seconds==120:command('send-key',{'keys':[{'type':'qcode','data':'esc'}]})
+                if seconds==180:command('send-key',{'keys':[{'type':'qcode','data':'alt'},{'type':'qcode','data':'f4'}]})
             (out/'vm-status.json').write_text(json.dumps(command('query-status'),indent=2))
             command('screendump',{'filename':str(out/'screen.ppm')})
             command('quit')
