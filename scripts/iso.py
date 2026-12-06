@@ -49,6 +49,9 @@ mkdir -p output
 cp "$ROOTFS_PATH/var/log/pearos-package-manifest.txt" output/
 cp "$ROOTFS_PATH/var/log/pearos-flatpak-manifest.txt" output/
 '''+marker)
+    # Development images use a practical compression level; upstream's 22
+    # spends substantial CI time on the same payload without affecting boot.
+    text=text.replace('-Xcompression-level 22','-Xcompression-level 15')
     build.write_text(text)
     # Boot strings are visible branding; technical kernel arguments stay intact.
     for path in [out/'data/refind/EFI/boot/refind.conf',out/'data/refind/refind_linux.conf']:

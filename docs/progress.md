@@ -20,3 +20,5 @@ Repository activation: added a sixth real payload package, pearos-archive-keyrin
 User steering: explicitly requested macOS-style boot animation. Implemented original PearOS monochrome logo, fade-in, progress interpolation, moving highlight and password/question/normal callbacks in Plymouth, packaged actual PNG assets with their editable SVG sources. Advanced native version to 0.1.2. Expanded UEFI evidence capture to early boot frames. No Apple artwork is used.
 
 Boot evidence review: reviewer found split OVMF CODE cannot be supplied as a monolithic -bios image. Reproduced locally: QEMU immediately rejected CODE_4M.fd. Switched to read-only pflash CODE plus a private copied matching VARS file. A bounded QEMU firmware launch then stayed running until the deliberate timeout, with no firmware-load error and no writes outside the workspace.
+
+ISO development policy: the first upstream-level-22 SquashFS build progressed slowly but passed image provisioning. Subsequent development builds use Zstd level 15 to reduce build latency; payload and boot logic are unchanged. The first image is allowed to finish so its boot evidence is preserved.
