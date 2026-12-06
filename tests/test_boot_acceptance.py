@@ -52,7 +52,7 @@ class BootAcceptanceTests(unittest.TestCase):
         from unittest.mock import patch
         spec=importlib.util.spec_from_file_location('observer',ROOT/'scripts/boot_acceptance.py')
         m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-        for state in ['activating','active']:
+        for state,crash in [('activating',False),('active',False),('active',True)]:
             calls=[]
             def check(a,**kw):
                 calls.append(a)
@@ -61,7 +61,7 @@ class BootAcceptanceTests(unittest.TestCase):
                 if 'org.gnome.Shell@user.service' in a:return state
                 if 'gnome-extensions' in a:return 'State: ACTIVE'
                 if a[0]=='pgrep':return '123'
-                if a[0]=='dmesg':return ''
+                if a[0]=='dmesg':return 'gnome-shell: segfault at 0' if crash else ''
                 return 'active'
             def stop(_):raise StopIteration
             class GuestPath:
@@ -71,8 +71,13 @@ class BootAcceptanceTests(unittest.TestCase):
                      'pwd':types.SimpleNamespace(getpwnam=lambda _:types.SimpleNamespace(pw_uid=1001)),
                      'time':types.SimpleNamespace(sleep=stop,monotonic=lambda:120),
                      'pathlib':types.SimpleNamespace(Path=GuestPath)}
-            with patch.dict('sys.modules',modules),patch('builtins.open',return_value=io.StringIO()):
+            output=io.StringIO()
+            with patch.dict('sys.modules',modules),patch('builtins.open',return_value=output):
                 with self.assertRaises(StopIteration):exec(m.GUEST_PROGRAM,{})
             queries=[a for a in calls if 'gnome-extensions' in a]
             self.assertEqual(len(queries),3 if state=='active' else 0,
                              'Starting extension clients before Shell readiness adds work to slow first login')
+
+            if crash:
+                self.assertIn('PEAROS_DMESG ',output.getvalue(),'Kernel fault location must survive session shutdown')
+                self.assertIn('PEAROS_SHELL_JOURNAL ',output.getvalue(),'Retain the Shell journal rather than only the noisy final user teardown')
