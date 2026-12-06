@@ -27,3 +27,5 @@ Published foundation commit: `6391bb2f4cf26e3152a4ccbf70182bee0a206a40`. [Native
 Version 0.1.1 normalizes package payload permissions across builder umasks; a regression test compares byte-for-byte .deb hashes from two independent builds.
 
 The native desktop now depends on pearos-archive-keyring, which ships the committed public trust anchor and a Signed-By-scoped PearOS APT source. PikaOS sources and keys remain untouched.
+
+Boot animation request: version 0.1.2 replaces the initial static text splash with an original white PearOS logo, fade-in, smoothly interpolated boot progress and animated bar highlight on a near-black background. Password/question callbacks show input prompts without revealing passwords. The UEFI evidence workflow captures frames at 15, 45, 120 and 300 seconds; runtime animation acceptance requires those VM frames.

@@ -1,14 +1,74 @@
-Window.SetBackgroundTopColor(0.03, 0.06, 0.12);
-Window.SetBackgroundBottomColor(0.07, 0.17, 0.28);
-label = Image.Text("PearOS", 0.88, 0.96, 1.0, 1);
-sprite = Sprite(label);
-sprite.SetX(Window.GetWidth() / 2 - label.GetWidth() / 2);
-sprite.SetY(Window.GetHeight() / 2 - label.GetHeight() / 2);
-fun display_password(prompt, bullets) {
-    text = prompt + " ";
-    for (i = 0; i < bullets; i++) text += "*";
-    image = Image.Text(text, 0.88, 0.96, 1.0, 1);
-    sprite.SetImage(image);
-    sprite.SetX(Window.GetWidth() / 2 - image.GetWidth() / 2);
+# Original PearOS boot animation, GPL-3.0. No external brand artwork.
+Window.SetBackgroundTopColor(0.018, 0.018, 0.018);
+Window.SetBackgroundBottomColor(0.018, 0.018, 0.018);
+scale = Math.Max(1, Window.GetHeight() / 1080);
+logo_image = Image("boot-logo.png").Scale(112 * scale, 112 * scale);
+logo_sprite = Sprite(logo_image);
+logo_sprite.SetPosition(Window.GetWidth() / 2 - logo_image.GetWidth() / 2,
+                        Window.GetHeight() * 0.42 - logo_image.GetHeight() / 2, 1);
+logo_sprite.SetOpacity(0);
+bar_width = 240 * scale;
+bar_height = 5 * scale;
+bar_x = Window.GetWidth() / 2 - bar_width / 2;
+bar_y = logo_sprite.GetY() + logo_image.GetHeight() + 42 * scale;
+track_image = Image("track.png").Scale(bar_width, bar_height);
+track_sprite = Sprite(track_image);
+track_sprite.SetPosition(bar_x, bar_y, 1);
+bar_image = Image("bar.png");
+bar_sprite = Sprite(bar_image.Scale(1, bar_height));
+bar_sprite.SetPosition(bar_x, bar_y, 2);
+shine_sprite = Sprite(Image("shine.png").Scale(12 * scale, bar_height));
+shine_sprite.SetPosition(bar_x, bar_y, 3);
+text_sprite = Sprite();
+text_sprite.SetZ(5);
+text_sprite.SetOpacity(0);
+frame = 0;
+current_progress = 0;
+target_progress = 0.03;
+prompt_active = 0;
+
+fun boot_progress(duration, progress) {
+    global.target_progress = Math.Max(global.target_progress, Math.Min(1, progress));
 }
-Plymouth.SetDisplayPasswordFunction(display_password);
+Plymouth.SetBootProgressFunction(boot_progress);
+
+fun refresh() {
+    global.frame++;
+    global.logo_sprite.SetOpacity(Math.Min(1, global.frame / 35));
+    global.current_progress += (global.target_progress - global.current_progress) * 0.08;
+    local.width = Math.Max(1, global.bar_width * global.current_progress);
+    global.bar_sprite.SetImage(global.bar_image.Scale(local.width, global.bar_height));
+    local.travel = Math.Max(0, local.width - 12 * global.scale);
+    global.shine_sprite.SetX(global.bar_x + local.travel * (0.5 + 0.5 * Math.Sin(global.frame / 26)));
+    global.shine_sprite.SetOpacity(Math.Min(0.7, local.width / 20) * (1 - global.prompt_active));
+    global.track_sprite.SetOpacity(1 - global.prompt_active);
+    global.bar_sprite.SetOpacity(1 - global.prompt_active);
+}
+Plymouth.SetRefreshFunction(refresh);
+
+fun show_prompt(text) {
+    global.prompt_active = 1;
+    local.image = Image.Text(text, 0.93, 0.93, 0.93);
+    global.text_sprite.SetImage(local.image);
+    global.text_sprite.SetPosition(Window.GetWidth() / 2 - local.image.GetWidth() / 2, global.bar_y + 20 * global.scale, 5);
+    global.text_sprite.SetOpacity(1);
+}
+fun password(prompt, bullets) {
+    local.text = prompt + " ";
+    for (local.i = 0; local.i < bullets; local.i++) local.text += "*";
+    show_prompt(local.text);
+}
+fun question(prompt, entry) { show_prompt(prompt + " " + entry); }
+fun normal() {
+    global.prompt_active = 0;
+    global.text_sprite.SetOpacity(0);
+}
+fun quit() {
+    global.target_progress = 1;
+    global.bar_sprite.SetImage(global.bar_image.Scale(global.bar_width, global.bar_height));
+    global.shine_sprite.SetOpacity(0);
+}
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayQuestionFunction(question);
+Plymouth.SetDisplayNormalFunction(normal);
+Plymouth.SetQuitFunction(quit);

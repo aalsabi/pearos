@@ -18,18 +18,24 @@ if not a.iso.is_file(): raise SystemExit('ISO file is missing')
 if not 1<=a.seconds<=600: raise SystemExit('Boot observation must be bounded to 1–600 seconds')
 a.out.mkdir(parents=True,exist_ok=True)
 out=a.out.resolve(); monitor=out/'qmp.sock'
-firmware=next((x for x in [Path('/usr/share/OVMF/OVMF_CODE_4M.fd'),Path('/usr/share/OVMF/OVMF_CODE.fd')] if x.is_file()),None)
-if not firmware: raise SystemExit('OVMF UEFI firmware is missing')
+firmware=next(((code,varsfile) for code,varsfile in [
+    (Path('/usr/share/OVMF/OVMF_CODE_4M.fd'),Path('/usr/share/OVMF/OVMF_VARS_4M.fd')),
+    (Path('/usr/share/OVMF/OVMF_CODE.fd'),Path('/usr/share/OVMF/OVMF_VARS.fd'))
+] if code.is_file() and varsfile.is_file()),None)
+if not firmware: raise SystemExit('Matching OVMF UEFI CODE/VARS firmware is missing')
+variables=out/'OVMF_VARS.fd'
+shutil.copy(firmware[1],variables)
 kvm=os.access('/dev/kvm',os.R_OK|os.W_OK)
-args=['qemu-system-x86_64','-machine','q35','-accel','kvm' if kvm else 'tcg,thread=multi','-cpu','host' if kvm else 'max','-m','4096','-smp','2','-bios',str(firmware),'-boot','d','-cdrom',str(a.iso.resolve()),'-display','none','-device','virtio-vga','-nic','none','-serial','file:'+str(out/'serial.log'),'-qmp','unix:'+str(monitor)+',server=on,wait=off','-no-reboot']
+args=['qemu-system-x86_64','-machine','q35','-accel','kvm' if kvm else 'tcg,thread=multi','-cpu','host' if kvm else 'max','-m','4096','-smp','2','-drive','if=pflash,format=raw,unit=0,readonly=on,file='+str(firmware[0]),'-drive','if=pflash,format=raw,unit=1,file='+str(variables),'-boot','d','-cdrom',str(a.iso.resolve()),'-display','none','-device','virtio-vga','-nic','none','-serial','file:'+str(out/'serial.log'),'-qmp','unix:'+str(monitor)+',server=on,wait=off','-no-reboot']
 (out/'command.json').write_text(json.dumps(args,indent=2))
 with (out/'qemu.log').open('w') as log:
     process=subprocess.Popen(args,stdout=log,stderr=subprocess.STDOUT)
     try:
         started=time.monotonic()
-        while time.monotonic()-started<a.seconds:
-            if process.poll() is not None: raise SystemExit('QEMU exited before boot observation completed; inspect qemu.log')
-            time.sleep(max(0,min(5,a.seconds-(time.monotonic()-started))))
+        while not monitor.exists():
+            if process.poll() is not None or time.monotonic()-started>15:
+                raise SystemExit('QEMU monitor did not start; inspect qemu.log')
+            time.sleep(0.2)
         with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as connection:
             connection.settimeout(15); connection.connect(str(monitor))
             stream=connection.makefile('rwb',buffering=0)
@@ -41,6 +47,16 @@ with (out/'qemu.log').open('w') as log:
                     if 'error' in result: raise RuntimeError(result['error'])
                     if 'return' in result: return result['return']
             command('qmp_capabilities')
+            from PIL import Image
+            for seconds in sorted(set([x for x in [15,45,120,a.seconds] if x<=a.seconds])):
+                while time.monotonic()-started<seconds:
+                    if process.poll() is not None:
+                        raise SystemExit('QEMU exited before boot observation completed; inspect qemu.log')
+                    time.sleep(max(0,min(5,seconds-(time.monotonic()-started))))
+                ppm=out/f'screen-{seconds:03}.ppm'
+                command('screendump',{'filename':str(ppm)})
+                Image.open(ppm).save(ppm.with_suffix('.png'))
+                print(f'Captured UEFI/boot frame at {seconds}s',flush=True)
             (out/'vm-status.json').write_text(json.dumps(command('query-status'),indent=2))
             command('screendump',{'filename':str(out/'screen.ppm')})
             command('quit')

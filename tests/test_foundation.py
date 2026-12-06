@@ -27,6 +27,9 @@ class FoundationTests(unittest.TestCase):
                 if name == 'pearos-branding':
                     self.assertTrue((dest/'usr/share/backgrounds/pearos/tahoe-inspired.svg').is_file())
                     self.assertFalse((dest/'etc/os-release').exists())
+                    theme=dest/'usr/share/plymouth/themes/pearos'
+                    for asset in ['boot-logo.png','track.png','bar.png','shine.png']:
+                        self.assertEqual((theme/asset).read_bytes()[:8],b'\x89PNG\r\n\x1a\n')
                 elif name == 'pearos-settings':
                     self.assertTrue((dest/'usr/share/glib-2.0/schemas/99_pearos.gschema.override').is_file())
                     self.assertTrue((dest/'etc/dconf/db/local.d/90-pearos').is_file())

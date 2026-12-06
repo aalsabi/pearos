@@ -1,6 +1,6 @@
 [Plymouth Theme]
 Name=PearOS
-Description=PearOS simple text boot theme
+Description=PearOS animated logo and progress bar boot theme
 ModuleName=script
 
 [script]

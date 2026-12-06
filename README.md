@@ -9,7 +9,7 @@ Experimental **PikaOS-based GNOME / Wayland** desktop foundation. GDM is the dis
 | Package | Real contents |
 | --- | --- |
 | `pearos-archive-keyring` | Dedicated public archive key and Signed-By-scoped APT source |
-| `pearos-branding` | Original SVG wallpaper/logo, background catalogue, Plymouth script |
+| `pearos-branding` | Original SVG wallpaper/logo, background catalogue, animated macOS-inspired Plymouth logo/progress theme |
 | `pearos-settings` | GNOME defaults, dconf profile, original Shell panel styling/brand menu |
 | `pearos-orbit` | Pinned Orbit extension, compiled schema and Python companion daemon |
 | `pearos-dock` | Pinned Dash to Dock, compiled styles/schemas and translations |

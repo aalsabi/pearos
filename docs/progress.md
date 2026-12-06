@@ -16,3 +16,7 @@ APT publication: dedicated signing key generated outside the public repo; user e
 Additional verification found generated .deb directory permissions inherited the builder umask. A two-build regression test failed as expected; normalized modes and advanced package version to 0.1.1 so the published 0.1.0 version is not silently replaced.
 
 Repository activation: added a sixth real payload package, pearos-archive-keyring, shipping the dedicated public key and scoped deb822 source. pearos-desktop depends on it. This closes the gap between publishing an archive and actually enabling overlay updates in the built distribution. Regression check first failed at the expected package count, then implementation updated the build and ISO preflight.
+
+User steering: explicitly requested macOS-style boot animation. Implemented original PearOS monochrome logo, fade-in, progress interpolation, moving highlight and password/question/normal callbacks in Plymouth, packaged actual PNG assets with their editable SVG sources. Advanced native version to 0.1.2. Expanded UEFI evidence capture to early boot frames. No Apple artwork is used.
+
+Boot evidence review: reviewer found split OVMF CODE cannot be supplied as a monolithic -bios image. Reproduced locally: QEMU immediately rejected CODE_4M.fd. Switched to read-only pflash CODE plus a private copied matching VARS file. A bounded QEMU firmware launch then stayed running until the deliberate timeout, with no firmware-load error and no writes outside the workspace.
