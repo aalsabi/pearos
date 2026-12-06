@@ -14,7 +14,7 @@ on:
         required: true
         type: choice
         default: '600'
-        options: ['600', '300']
+        options: ['600', '300', '90']
 permissions:
   contents: read
   actions: read
