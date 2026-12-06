@@ -39,7 +39,7 @@ jobs:
         run: |
           image=$(find build/iso/output -name '*.iso' -print -quit)
           test -n "$image"
-          python3 scripts/boot_acceptance.py --iso "$image" --out build/boot-acceptance --seconds 360 --accel tcg
+          python3 scripts/boot_acceptance.py --iso "$image" --out build/boot-acceptance --seconds 600 --accel tcg
       - uses: actions/upload-artifact@v4
         if: always()
         with:

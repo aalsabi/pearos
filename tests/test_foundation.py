@@ -65,6 +65,9 @@ class FoundationTests(unittest.TestCase):
             self.assertGreater(binary.stat().st_size,1000000)
             handoff=(out/'root/usr/lib/systemd/system/gdm.service.d/20-pearos-plymouth.conf').read_text()
             self.assertIn('ExecStartPre=-/usr/bin/plymouth quit --retain-splash',handoff)
+            startup=(out/'root/usr/lib/systemd/user/org.gnome.Shell@.service.d/20-pearos-startup.conf').read_text()
+            self.assertIn('TimeoutStartSec=180',startup)
+            self.assertNotIn('infinity',startup)
             import json
             notices=out/'root/usr/share/doc/pearos-boot/third-party'
             self.assertTrue((notices/'manifest.json').is_file(),'Missing compiled dependency notices')

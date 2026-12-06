@@ -46,3 +46,33 @@ class BootAcceptanceTests(unittest.TestCase):
         self.assertFalse(m.assess_observation(probes,frames[:-1]+[dict(logo=False,desktop_like=False)],60)['accepted'],'final black display must fail')
         self.assertFalse(m.assess_observation(probes,frames[:1]+frames[-1:],60)['accepted'],'static splash must fail')
         self.assertFalse(m.assess_observation([dict(p,crash=True) if i==1 else p for i,p in enumerate(probes)],frames,60)['accepted'],'any guest crash must fail')
+
+    def test_observer_waits_for_shell_readiness_before_extension_queries(self):
+        import importlib.util, io, types
+        from unittest.mock import patch
+        spec=importlib.util.spec_from_file_location('observer',ROOT/'scripts/boot_acceptance.py')
+        m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+        for state in ['activating','active']:
+            calls=[]
+            def check(a,**kw):
+                calls.append(a)
+                if a[:2]==['loginctl','list-sessions']:return '1 1001 pikaos'
+                if a[:2]==['loginctl','show-session']:return 'Type=wayland\nActive=yes\nVTNr=2'
+                if 'org.gnome.Shell@user.service' in a:return state
+                if 'gnome-extensions' in a:return 'State: ACTIVE'
+                if a[0]=='pgrep':return '123'
+                if a[0]=='dmesg':return ''
+                return 'active'
+            def stop(_):raise StopIteration
+            class GuestPath:
+                def __init__(self,p):self.p=p
+                def read_text(self):return 'tty2' if 'tty0' in self.p else '120 0'
+            modules={'subprocess':types.SimpleNamespace(check_output=check,run=lambda *a,**kw:None,DEVNULL=-3),
+                     'pwd':types.SimpleNamespace(getpwnam=lambda _:types.SimpleNamespace(pw_uid=1001)),
+                     'time':types.SimpleNamespace(sleep=stop,monotonic=lambda:120),
+                     'pathlib':types.SimpleNamespace(Path=GuestPath)}
+            with patch.dict('sys.modules',modules),patch('builtins.open',return_value=io.StringIO()):
+                with self.assertRaises(StopIteration):exec(m.GUEST_PROGRAM,{})
+            queries=[a for a in calls if 'gnome-extensions' in a]
+            self.assertEqual(len(queries),3 if state=='active' else 0,
+                             'Starting extension clients before Shell readiness adds work to slow first login')
