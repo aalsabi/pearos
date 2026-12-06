@@ -48,18 +48,18 @@ class BootAcceptanceTests(unittest.TestCase):
         self.assertFalse(m.assess_observation([dict(p,crash=True) if i==1 else p for i,p in enumerate(probes)],frames,60)['accepted'],'any guest crash must fail')
 
     def test_observer_waits_for_shell_readiness_before_extension_queries(self):
-        import importlib.util, io, types
+        import importlib.util, io, types, json
         from unittest.mock import patch
         spec=importlib.util.spec_from_file_location('observer',ROOT/'scripts/boot_acceptance.py')
         m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-        for state,crash in [('activating',False),('active',False),('active',True)]:
+        for state,crash,bad in [('activating',False,False),('active',False,False),('active',True,False),('active',False,True)]:
             calls=[]
             def check(a,**kw):
                 calls.append(a)
                 if a[:2]==['loginctl','list-sessions']:return '1 1001 pikaos'
                 if a[:2]==['loginctl','show-session']:return 'Type=wayland\nActive=yes\nVTNr=2'
                 if 'org.gnome.Shell@user.service' in a:return state
-                if 'gnome-extensions' in a:return 'State: ACTIVE'
+                if 'busctl' in a:return json.dumps({'type':'a{sa{sv}}','data':[{e:{'state':{'type':'d','data':3 if bad and e=='desktop@pearos.local' else 1}} for e in m.EXTENSIONS}]})
                 if a[0]=='pgrep':return '123'
                 if a[0]=='dmesg':return 'gnome-shell: segfault at 0' if crash else ''
                 return 'active'
@@ -74,9 +74,15 @@ class BootAcceptanceTests(unittest.TestCase):
             output=io.StringIO()
             with patch.dict('sys.modules',modules),patch('builtins.open',return_value=output):
                 with self.assertRaises(StopIteration):exec(m.GUEST_PROGRAM,{})
-            queries=[a for a in calls if 'gnome-extensions' in a]
-            self.assertEqual(len(queries),3 if state=='active' else 0,
+            queries=[a for a in calls if 'busctl' in a]
+            self.assertEqual(len(queries),1 if state=='active' else 0,
                              'Starting extension clients before Shell readiness adds work to slow first login')
+
+            if queries:
+                self.assertIn('--auto-start=no',queries[0])
+                self.assertEqual(queries[0][-4:],['org.gnome.Shell','/org/gnome/Shell','org.gnome.Shell.Extensions','ListExtensions'])
+            probe=json.loads(next(l.split(' ',1)[1] for l in output.getvalue().splitlines() if l.startswith('PEAROS_PROBE ')))
+            self.assertEqual(set(probe['extensions']),m.EXTENSIONS-{'desktop@pearos.local'} if bad else m.EXTENSIONS if state=='active' else set())
 
             if crash:
                 self.assertIn('PEAROS_DMESG ',output.getvalue(),'Kernel fault location must survive session shutdown')

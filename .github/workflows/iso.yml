@@ -35,17 +35,19 @@ jobs:
             xorriso -indev "$image" -report_el_torito plain
             xorriso -indev "$image" -find /live/filesystem.squashfs
           done
-      - name: Verify real UEFI animation and active Wayland desktop before image upload
+      - name: Verify both real UEFI desktop and TCG compatibility before image upload
         run: |
           image=$(find build/iso/output -name '*.iso' -print -quit)
           test -n "$image"
-          python3 scripts/boot_acceptance.py --iso "$image" --out build/boot-acceptance --seconds 600 --accel auto
-      - name: Verify TCG software renderer compatibility before image upload
-        run: |
-          image=$(find build/iso/output -name '*.iso' -print -quit)
-          test -n "$image"
-          python3 scripts/boot_acceptance.py --iso "$image" --out build/tcg-acceptance --seconds 600 --accel tcg
-          python3 -c 'import json; p=json.load(open("build/tcg-acceptance/guest-probes.json")); assert p[-1]["renderer_fallback"] is True, "Packaged TCG renderer fallback is absent"' 
+          python3 scripts/boot_acceptance.py --iso "$image" --out build/boot-acceptance --seconds 600 --accel auto &
+          accelerated=$!
+          python3 scripts/boot_acceptance.py --iso "$image" --out build/tcg-acceptance --seconds 600 --accel tcg &
+          emulated=$!
+          result=0
+          wait "$accelerated" || result=1
+          wait "$emulated" || result=1
+          test "$result" -eq 0
+          python3 -c 'import json; p=json.load(open("build/tcg-acceptance/guest-probes.json")); assert p[-1]["renderer_fallback"] is True, "Packaged TCG renderer fallback is absent"'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

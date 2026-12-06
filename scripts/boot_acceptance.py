@@ -79,10 +79,11 @@ out=open('/dev/ttyS0','w',buffering=1)
 u=pwd.getpwnam('pikaos').pw_uid
 def cmd(a):
  try:return s.check_output(a,stderr=s.DEVNULL,text=True,timeout=4).strip()
- except Exception:return ''
+ except Exception as e:
+  if 'busctl' in a:print('PEAROS_QUERY_ERROR '+type(e).__name__,file=out)
+  return ''
 s.run(['systemctl','start','graphical.target','--no-block'],check=True)
 env=['runuser','-u','pikaos','--','env','LC_ALL=C','XDG_RUNTIME_DIR=/run/user/'+str(u),'DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/'+str(u)+'/bus']
-last=0
 reported=False
 while True:
  p={}
@@ -93,9 +94,10 @@ while True:
    if q.get('Type')=='wayland':p=q;break
  ext=[]
  if p.get('Active')=='yes' and cmd(env+['systemctl','--user','is-active','org.gnome.Shell@user.service'])=='active':
-  for e in ['desktop@pearos.local','global-menu@unmade.space','dash-to-dock@micxgx.gmail.com']:
-   t=cmd(env+['gnome-extensions','info',e])
-   if 'State: ACTIVE' in t:ext.append(e)
+  try:
+   data=json.loads(cmd(env+['busctl','--user','--auto-start=no','--json=short','call','org.gnome.Shell','/org/gnome/Shell','org.gnome.Shell.Extensions','ListExtensions']))['data'][0]
+   ext=[e for e in ['desktop@pearos.local','global-menu@unmade.space','dash-to-dock@micxgx.gmail.com'] if data.get(e,{}).get('state')=={'type':'d','data':1}]
+  except Exception:pass
  d=dict(active=p.get('Active')=='yes',type=p.get('Type',''),foreground=pathlib.Path('/sys/class/tty/tty0/active').read_text().strip()=='tty'+p.get('VTNr',''),gdm=cmd(['systemctl','is-active','gdm.service'])=='active',shell_pid=cmd(['pgrep','-u',str(u),'-x','gnome-shell']),extensions=ext,crash=any(x in cmd(['dmesg']).lower() for x in ['segfault','general protection fault','kernel panic','invalid opcode']),uptime=float(pathlib.Path('/proc/uptime').read_text().split()[0]))
  try:d['renderer_fallback']='GALLIUM_OVERRIDE_CPU_CAPS=sse4.1' in pathlib.Path('/proc/'+d['shell_pid']+'/environ').read_bytes().decode().split(chr(0))
  except Exception:d['renderer_fallback']=False
@@ -103,8 +105,6 @@ while True:
  if d['crash'] and not reported:
   print('PEAROS_DMESG '+json.dumps(cmd(['dmesg'])),file=out)
   print('PEAROS_SHELL_JOURNAL '+json.dumps(cmd(['journalctl','-b','_COMM=gnome-shell','--no-pager','-o','short-monotonic'])),file=out);reported=True
- if time.monotonic()-last>=60:
-  print('PEAROS_JOURNAL '+json.dumps(cmd(['journalctl','-b','_UID='+str(u),'--no-pager','-n','100','-o','short-monotonic'])),file=out);last=time.monotonic()
  time.sleep(3)
 '''
 
