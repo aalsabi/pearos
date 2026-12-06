@@ -16,13 +16,13 @@ WordCraft 0.20.1, GridCraft 0.20.0, DeckCraft 0.20.0 and PdfCraft 0.23.2 upstrea
 
 ## ISO checks
 
-The [first image build](https://github.com/aalsabi/pearos/actions/runs/47634907228) completed package/Flatpak provisioning and policy checks and is compressing its filesystem. It uses the earlier 0.1.0 payload, so it is retained for initial boot diagnostics, not as the final animated image. A subsequent build will include 0.1.2, the animated boot theme and PearOS APT activation. Preparation is pinned to the upstream GNOME builder; full builds run only on disposable privileged Actions workers.
+The [first image build](https://github.com/aalsabi/pearos/actions/runs/47634907228) completed package/Flatpak provisioning and policy checks and produced a complete ISO artifact. Its UEFI capture reached rEFInd, then showed a black display at 45, 120 and 300 seconds. This is a boot acceptance failure/unknown, not a passed desktop test. Serial direct-kernel diagnostics have been added to distinguish loader, kernel/root and graphics failures. It uses the earlier 0.1.0 payload, so it is retained for initial boot diagnostics, not as the final animated image. A subsequent build will include 0.1.2, the animated boot theme and PearOS APT activation. Preparation is pinned to the upstream GNOME builder; full builds run only on disposable privileged Actions workers.
 
 PikaOS OCI access works on the Actions worker despite a direct manifest probe returning 403 from the development environment. Actual container/package/Flatpak manifests and ISO SHA256 are recorded. GDM/Wayland is used, the inherited SDDM configuration hook is replaced, and final policy checks reject SDDM/Plasma/KWin and competing office apps.
 
 ## Boot animation and VM checks
 
-The 0.1.2 theme uses an original white PearOS logo, fade-in, smoothly interpolated actual boot progress and animated highlight on a near-black background. Password/question callbacks preserve input prompts. The UEFI evidence workflow captures frames at 15, 45, 120 and 300 seconds. QEMU's split OVMF firmware is supplied using read-only CODE pflash and a private copied VARS file; a bounded local firmware-only launch verified this configuration without host changes. The image boot/animation screenshots are still pending; a successful capture job alone does not constitute desktop acceptance.
+The 0.1.2 theme uses an original white PearOS logo, fade-in, smoothly interpolated actual boot progress and animated highlight on a near-black background. Password/question callbacks preserve input prompts. The UEFI evidence workflow captures frames at 15, 45, 120 and 300 seconds. QEMU's split OVMF firmware is supplied using read-only CODE pflash and a private copied VARS file; a bounded local firmware-only launch verified this configuration without host changes. The first image screenshots have been inspected: firmware menu appears, followed by a black display. The new animated image remains unaccepted until its screenshots and serial diagnostics are reviewed; a successful capture job alone does not constitute desktop acceptance.
 
 ## Remaining integration and acceptance
 

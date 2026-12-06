@@ -1,0 +1,36 @@
+name: Live kernel diagnostic
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful ISO workflow run ID
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install diagnostic tools in disposable worker
+        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 ovmf mtools python3-pil
+      - uses: actions/download-artifact@v4
+        with:
+          name: pearos-iso-build-evidence
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: build/downloaded-iso
+      - name: Boot extracted kernel with serial diagnostics
+        run: |
+          image=$(find build/downloaded-iso -name '*.iso' -print -quit)
+          test -n "$image"
+          python3 scripts/capture-boot.py --iso "$image" --out build/kernel-diagnostic --seconds 180 --diagnostic-kernel
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pearos-live-kernel-diagnostic
+          path: build/kernel-diagnostic/
+          if-no-files-found: warn
