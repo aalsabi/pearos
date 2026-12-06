@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Capture a bounded UEFI VM boot for human review; never claims GUI acceptance."""
 import argparse
+import hashlib
+from boot_acceptance import keep_awake
 import json
 import os
 from pathlib import Path
@@ -29,6 +31,7 @@ if not firmware: raise SystemExit('Matching OVMF UEFI CODE/VARS firmware is miss
 variables=out/'OVMF_VARS.fd'
 shutil.copy(firmware[1],variables)
 kvm=os.access('/dev/kvm',os.R_OK|os.W_OK)
+(out/'observation.json').write_text(json.dumps({'iso':a.iso.name,'sha256':hashlib.file_digest(a.iso.open('rb'),'sha256').hexdigest(),'accelerator':'kvm' if kvm else 'tcg','diagnostic_kernel':a.diagnostic_kernel,'activity':'One-pixel relative pointer movement each minute'},indent=2))
 args=['qemu-system-x86_64','-machine','q35','-accel','kvm' if kvm else 'tcg,thread=multi','-cpu','host' if kvm else 'max','-m','4096','-smp','2','-drive','if=pflash,format=raw,unit=0,readonly=on,file='+str(firmware[0]),'-drive','if=pflash,format=raw,unit=1,file='+str(variables),'-boot','d','-cdrom',str(a.iso.resolve()),'-display','none','-device','virtio-vga','-nic','none','-serial','file:'+str(out/'serial.log'),'-qmp','unix:'+str(monitor)+',server=on,wait=off','-no-reboot']
 if a.diagnostic_kernel:
     from efi_boot import extract_efi_image,read_iso_label
@@ -69,10 +72,12 @@ with (out/'qemu.log').open('w') as log:
                     if 'return' in result: return result['return']
             command('qmp_capabilities')
             from PIL import Image
+            last_input=0
             for seconds in sorted(set([x for x in [15,45,120,a.seconds] if x<=a.seconds])):
                 while time.monotonic()-started<seconds:
                     if process.poll() is not None:
                         raise SystemExit('QEMU exited before boot observation completed; inspect qemu.log')
+                    last_input=keep_awake(command,time.monotonic()-started,last_input)
                     time.sleep(max(0,min(5,seconds-(time.monotonic()-started))))
                 ppm=out/f'screen-{seconds:03}.ppm'
                 command('screendump',{'filename':str(ppm)})
