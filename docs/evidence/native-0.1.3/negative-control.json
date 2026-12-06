@@ -1,0 +1,13 @@
+{
+  "accepted": false,
+  "input_iso": "candidate.iso",
+  "sha256": "2fc3bd0865f6b320d41dedfb38ab41d92f7004ab2f23feb0c55f6c9f172e26a1",
+  "accelerator": "kvm",
+  "fresh_probe": true,
+  "stable_user": false,
+  "desktop_frame": false,
+  "animated_boot": true,
+  "guest_crash": false,
+  "probe_count": 50,
+  "observed_seconds": 180
+}

@@ -64,7 +64,7 @@ def build(out):
         raise SystemExit('ISO mutation is allowed only on disposable GitHub Actions workers as root')
     # All inputs must exist before privileged work begins.
     debs=list((ROOT/'dist/debs').glob('*.deb'))
-    if len(debs)!=6: raise SystemExit('Build six native packages first')
+    if len(debs)!=7: raise SystemExit('Build seven native packages first')
     bundles=ROOT/'.cache/artcraft'
     if len(list(bundles.glob('*.flatpak')))!=4: raise SystemExit('Fetch four verified ARTCRAFT bundles first')
     prepare(out)

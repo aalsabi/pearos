@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MIT
+# PearOS contributors; see licenses/booster/PEAROS-CHANGES.
+diff --git a/init/main.go b/init/main.go
+index 577de5e..f43bb4d 100644
+--- a/init/main.go
++++ b/init/main.go
+@@ -854,7 +854,7 @@ func initPlymouth() error {
+ 	}
+ 
+ 	plymouthdArgs := getPlymouthdArgs()
+-	cmd := exec.Command("/usr/sbin/plymouthd", strings.Split(plymouthdArgs, " ")...)
++	cmd := exec.Command("/usr/sbin/plymouthd", plymouthdArgs...)
+ 	cmd.Stdout = os.Stdout
+ 	cmd.Stderr = os.Stderr
+ 	if err := cmd.Run(); err != nil {
+@@ -1272,8 +1272,8 @@ func main() {
+ 	reboot()
+ }
+ 
+-func getPlymouthdArgs() string {
+-	baseArgs := "--mode=boot --pid-file=/run/plymouth/plymouth.pid"
++func getPlymouthdArgs() []string {
++	baseArgs := []string{"--mode=boot", "--pid-file=/run/plymouth/pid"}
+ 
+ 	// Read existing kernel cmdline
+ 	cmdline, err := os.ReadFile("/proc/cmdline")
+@@ -1283,7 +1283,5 @@ func getPlymouthdArgs() string {
+ 	}
+ 
+ 	// Always add plymouth.use-simpledrm to ensure basic graphics support
+-	return fmt.Sprintf(`%s --kernel-command-line="plymouth.use-simpledrm %s"`,
+-		baseArgs,
+-		strings.TrimSpace(string(cmdline)))
++	return append(baseArgs, "--kernel-command-line=plymouth.use-simpledrm "+strings.TrimSpace(string(cmdline)))
+ }

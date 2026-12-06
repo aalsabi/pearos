@@ -1,0 +1,302 @@
+[
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 389.56,
+    "host_seconds": 0.57
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 393.04,
+    "host_seconds": 3.94
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 396.41,
+    "host_seconds": 7.27
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 399.79,
+    "host_seconds": 10.79
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 403.24,
+    "host_seconds": 14.2
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 406.76,
+    "host_seconds": 17.72
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 410.18,
+    "host_seconds": 21.09
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 413.7,
+    "host_seconds": 24.7
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 417.06,
+    "host_seconds": 28.04
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 420.5,
+    "host_seconds": 31.37
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 423.91,
+    "host_seconds": 34.78
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 427.32,
+    "host_seconds": 38.32
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 430.82,
+    "host_seconds": 41.83
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 434.26,
+    "host_seconds": 45.36
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 437.73,
+    "host_seconds": 48.57
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 441.11,
+    "host_seconds": 52.09
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 444.55,
+    "host_seconds": 55.39
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 447.95,
+    "host_seconds": 58.79
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 451.4,
+    "host_seconds": 62.35
+  },
+  {
+    "active": true,
+    "type": "wayland",
+    "foreground": true,
+    "gdm": true,
+    "shell_pid": "2648",
+    "extensions": [
+      "desktop@pearos.local",
+      "global-menu@unmade.space",
+      "dash-to-dock@micxgx.gmail.com"
+    ],
+    "crash": false,
+    "uptime": 454.86,
+    "host_seconds": 65.73
+  }
+]

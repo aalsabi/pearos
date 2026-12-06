@@ -24,3 +24,9 @@ Signed-By: /etc/apt/keyrings/pearos-archive-keyring.gpg
 The overlay supplements PikaOS sources; keep `pika-sources`, its keyring, upstream `ID`/`ID_LIKE` and `kernel-pika`. Do not replace the distribution's sources with Debian or the PearOS overlay.
 
 Release metadata expires after 30 days; republish before expiry. Keep older published package versions during upgrades if stable repository retention is needed; the current foundation publishes the selected build only. Pages hosting and package size limits should be revisited before adding large native applications. ARTCRAFT is deliberately delivered by Flatpak, outside this APT overlay.
+
+## Version 0.1.3 boot gate
+
+ISO builds are manually dispatched on the chosen source revision. The image upload step runs only after `scripts/boot_acceptance.py` passes an actual disposable UEFI VM test. PNG/JSON/log evidence is uploaded on failure; the unaccepted image is not. The test verifies foreground Wayland login, stable Shell, three ACTIVE extensions, no guest crash, actual animated logo/progress and a final desktop frame. It does not activate a hidden user session to obtain a passing result.
+
+Native build workers use Go1.26.11 and patch in addition to the earlier tools. The `pearos-boot` package preserves PikaOS's Booster updater and original init via a package-scoped diversion, pins compatible Booster0.12.x, and regenerates initramfs on install/removal. Its static dependencies' full licenses/notices and a hash manifest are included under `/usr/share/doc/pearos-boot/third-party`. Removing the boot package restores the upstream init; it also removes PearOS's boot fix.

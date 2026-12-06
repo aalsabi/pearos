@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+if [ "$1" = configure ] && [ -z "${DPKG_ROOT:-}" ]; then
+ if [ -d /run/systemd/system ]; then systemctl daemon-reload; fi
+ update-initramfs -u -k all
+fi

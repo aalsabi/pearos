@@ -1,0 +1,11 @@
+{
+  "accepted": true,
+  "fresh_probe": true,
+  "stable_user": true,
+  "desktop_frame": true,
+  "animated_boot": true,
+  "guest_crash": false,
+  "probe_count": 20,
+  "observed_seconds": 65.73379163793288,
+  "scope": "Native 0.1.3 package installation and UEFI runtime integration; old root upgraded inside disposable VM"
+}

@@ -18,7 +18,7 @@ class FoundationTests(unittest.TestCase):
             p = run('python3', str(ROOT/'scripts/build.py'), '--out', str(out/'debs'))
             self.assertEqual(p.returncode, 0, p.stderr)
             files = sorted((out/'debs').glob('*.deb'))
-            self.assertEqual(len(files), 6)
+            self.assertEqual(len(files), 7)
             for deb in files:
                 name = run('dpkg-deb', '-f', str(deb), 'Package').stdout.strip()
                 dest = out/name
@@ -43,11 +43,63 @@ class FoundationTests(unittest.TestCase):
                     key=dest/'usr/share/keyrings/pearos-archive-keyring.gpg'
                     self.assertEqual(key.read_bytes(),(ROOT/'keys/pearos-archive-keyring.gpg').read_bytes())
                     self.assertTrue((dest/'etc/apt/sources.list.d/pearos.sources').is_file())
+                elif name == 'pearos-boot':
+                    self.assertEqual((dest/'usr/lib/booster/init').read_bytes()[:4],b'\x7fELF')
                 elif name == 'pearos-dock':
                     self.assertTrue((dest/'usr/share/gnome-shell/extensions/dash-to-dock@micxgx.gmail.com/stylesheet.css').is_file())
                 else:
                     desc = run('dpkg-deb', '-f', str(deb), 'Description').stdout
                     self.assertIn('metapackage', desc)
+
+    def test_boot_package_has_native_init_and_retained_splash_handoff(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            result=run('python3',str(ROOT/'scripts/build.py'),'--out',str(out/'debs'))
+            self.assertEqual(result.returncode,0,result.stderr)
+            boot=list((out/'debs').glob('pearos-boot_*.deb'))
+            self.assertEqual(len(boot),1,'Missing real boot integration package')
+            self.assertEqual(run('dpkg-deb','-f',str(boot[0]),'Architecture').stdout.strip(),'amd64')
+            self.assertEqual(run('dpkg-deb','-x',str(boot[0]),str(out/'root')).returncode,0)
+            binary=out/'root/usr/lib/booster/init'
+            self.assertEqual(binary.read_bytes()[:4],b'\x7fELF')
+            self.assertGreater(binary.stat().st_size,1000000)
+            handoff=(out/'root/usr/lib/systemd/system/gdm.service.d/20-pearos-plymouth.conf').read_text()
+            self.assertIn('ExecStartPre=-/usr/bin/plymouth quit --retain-splash',handoff)
+            import json
+            notices=out/'root/usr/share/doc/pearos-boot/third-party'
+            self.assertTrue((notices/'manifest.json').is_file(),'Missing compiled dependency notices')
+            manifest=json.loads((notices/'manifest.json').read_text())
+            self.assertIn('golang.org/x/sys',{m['module'] for m in manifest})
+            for m in manifest:
+                self.assertTrue(m['licenses'],m['module'])
+                for f in m['licenses']:
+                    self.assertTrue((notices/f['path']).is_file())
+                    self.assertEqual(hashlib.sha256((notices/f['path']).read_bytes()).hexdigest(),f['sha256'])
+
+
+    def test_boot_diversion_restores_upstream_without_touching_host(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp);debs=out/'debs'
+            result=run('python3',str(ROOT/'scripts/build.py'),'--out',str(debs))
+            self.assertEqual(result.returncode,0,result.stderr)
+            boot=next(debs.glob('pearos-boot_*.deb'));control=out/'control';root=out/'root'
+            self.assertEqual(run('dpkg-deb','-e',str(boot),str(control)).returncode,0)
+            binary=root/'usr/lib/booster/init';binary.parent.mkdir(parents=True)
+            (root/'var/lib/dpkg').mkdir(parents=True);binary.write_bytes(b'upstream-init')
+            env={**os.environ,'DPKG_ROOT':str(root)}
+            p=run('sh',str(control/'preinst'),'install',env=env)
+            self.assertEqual(p.returncode,0,p.stderr)
+            self.assertEqual(binary.with_name('init.pikaos').read_bytes(),b'upstream-init')
+            self.assertFalse(binary.exists())
+            binary.write_bytes(b'pearos-init')
+            p=run('sh',str(control/'preinst'),'upgrade','0.1.3',env=env)
+            self.assertEqual(p.returncode,0,p.stderr)
+            self.assertEqual(binary.read_bytes(),b'pearos-init')
+            binary.unlink()
+            p=run('sh',str(control/'postrm'),'remove',env=env)
+            self.assertEqual(p.returncode,0,p.stderr)
+            self.assertEqual(binary.read_bytes(),b'upstream-init')
+            self.assertFalse(binary.with_name('init.pikaos').exists())
 
     # Catches artifacts inheriting builder-specific writable permissions.
     def test_package_bytes_do_not_depend_on_builder_umask(self):

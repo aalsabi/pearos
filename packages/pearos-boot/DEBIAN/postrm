@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+case "$1" in
+ remove|purge|abort-install|disappear)
+  if [ "$(dpkg-divert --root "${DPKG_ROOT:-/}" --listpackage /usr/lib/booster/init)" = pearos-boot ]; then
+   dpkg-divert --root "${DPKG_ROOT:-/}" --package pearos-boot --remove --rename --divert /usr/lib/booster/init.pikaos /usr/lib/booster/init
+  fi
+  ;;
+esac
+if [ "$1" = remove ] && [ -z "${DPKG_ROOT:-}" ]; then
+ if [ -d /run/systemd/system ]; then systemctl daemon-reload; fi
+ update-initramfs -u -k all
+fi
