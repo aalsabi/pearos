@@ -1,9 +1,9 @@
-name: Live kernel diagnostic
+name: Existing ISO diagnostic export
 on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: Successful ISO workflow run ID
+        description: Existing successful ISO workflow run ID
         required: true
         type: string
 permissions:
@@ -14,23 +14,68 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - name: Install diagnostic tools in disposable worker
-        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 ovmf mtools python3-pil
       - uses: actions/download-artifact@v4
         with:
           name: pearos-iso-build-evidence
           run-id: ${{ inputs.run_id }}
           github-token: ${{ github.token }}
-          path: build/downloaded-iso
-      - name: Boot extracted kernel with serial diagnostics
+          path: build/existing-iso
+      - name: Split unchanged existing image for bounded diagnostic transfer
         run: |
-          image=$(find build/downloaded-iso -name '*.iso' -print -quit)
+          mkdir -p build/chunks
+          image=$(find build/existing-iso -name '*.iso' -print -quit)
           test -n "$image"
-          python3 scripts/capture-boot.py --iso "$image" --out build/kernel-diagnostic --seconds 300 --diagnostic-kernel --guest-journal
+          sha256sum "$image" > build/chunks/ISO_SHA256SUMS
+          split -b 480M -d -a 2 "$image" build/chunks/iso.part
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: pearos-live-kernel-diagnostic
-          path: build/kernel-diagnostic/
-          if-no-files-found: warn
+          name: existing-iso-part-00
+          path: build/chunks/iso.part00
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: existing-iso-part-01
+          path: build/chunks/iso.part01
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: existing-iso-part-02
+          path: build/chunks/iso.part02
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: existing-iso-part-03
+          path: build/chunks/iso.part03
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: existing-iso-part-04
+          path: build/chunks/iso.part04
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: existing-iso-part-05
+          path: build/chunks/iso.part05
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: existing-iso-part-06
+          path: build/chunks/iso.part06
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: existing-iso-part-07
+          path: build/chunks/iso.part07
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: existing-iso-checksum
+          path: build/chunks/ISO_SHA256SUMS
